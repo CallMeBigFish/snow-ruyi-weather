@@ -1792,7 +1792,7 @@
           <div class="meta-strip">
             <span class="meta-chip">日场营业 <strong class="tabular">08:30–16:30</strong></span>
             <span class="meta-chip">数据源 <strong>中央气象台 54304</strong></span>
-            <span class="meta-chip">更新 <strong id="updatedAtLabel" class="tabular">2026-12-09 15:30 CST</strong></span>
+            <span class="meta-chip">更新 <strong id="updatedAtLabel" class="tabular">2026-12-09 16:23 CST</strong></span>
           </div>
         </div>
 
@@ -2076,15 +2076,19 @@
   <script>
     /* =========================================================================
        FORECAST_DATA — Weekly Auto-Updated Structured Dataset
-       Last Updated: 2026-12-09 15:30 CST (Beijing Time)
+       Last Updated: 2026-12-09 16:23 CST (Beijing Time)
        Source: NMC / CMA Chongli Station (54304, ~1,250m)
        ========================================================================= */
     const FORECAST_DATA = {
-      updatedAt: "2026-12-09 15:30 CST",
+      updatedAt: "2026-12-09 16:23 CST",
       weekendRange: "2026年12月12日 – 12月13日",
       heroSummary:
         "周中冷空气与小雪过后，本周末迎来少风干冷窗口：周六多云温和适合全天刷道，周日放晴呈「崇礼蓝」但气温明显走低，山顶体感跌破 -20℃，务必强化防寒与护目防眩。",
-      alertBanner: null, // Optional: { level: "warning" | "danger", title: "大风停缆预警", detail: "..." }
+      alertBanner: {
+        level: "warning",
+        title: "早间山顶严寒预警：",
+        detail: "周六、周日 08:00 开板前后山顶（2,119m）风寒体感低至 -28℃ ~ -30℃，请务必佩戴防风面罩与暖贴，建议 10:00 后再频繁上山顶；两天整体微风，大风停缆风险极低。",
+      },
       refElev: 1250,
       resort: {
         baseElev: 1663,
