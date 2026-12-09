@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>雪如意滑雪场周末气象指南 · 2026年12月12日–13日 | 河北张家口崇礼</title>
+  <meta name="description" content="河北张家口崇礼区雪如意滑雪场本周末（12月12日周六、12月13日周日）分时段气温与风力曲线、海拔温差与风寒换算、雪况研判及交互式穿衣打包清单。" />
+  <meta name="theme-color" content="#F4F7FB" id="themeColorMeta" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231D5FD6'/><path d='M12 46 L27 22 L36 35 L43 26 L52 46 Z' fill='%23FFFFFF'/><circle cx='46' cy='18' r='5' fill='%23FBBF24'/></svg>" />
+  <style>
+    :root {
+      /* Light Theme: Alpine Morning Snow */
+      --bg-canvas: #F3F6FA;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F8FAFD;
+      --bg-surface-muted: #EDF2F8;
+      --bg-header: rgba(243, 246, 250, 0.84);
+      --border-subtle: rgba(15, 33, 61, 0.09);
+      --border-strong: rgba(15, 33, 61, 0.16);
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-tertiary: #64748B;
+      --text-inverse: #FFFFFF;
+
+      --accent-primary: #1D5FD6;
+      --accent-primary-soft: rgba(29, 95, 214, 0.10);
+      --accent-cyan: #0284C7;
+      --accent-cyan-soft: rgba(2, 132, 199, 0.12);
+      --accent-amber: #C26B08;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-teal: #0F766E;
+      --accent-teal-soft: rgba(15, 118, 110, 0.11);
+      --accent-rose: #BE123C;
+      --accent-rose-soft: rgba(190, 18, 60, 0.10);
+
+      --chart-temp: #1D5FD6;
+      --chart-temp-2: #D97706;
+      --chart-chill: #0284C7;
+      --chart-wind: rgba(2, 132, 199, 0.28);
+      --chart-wind-active: #0284C7;
+      --chart-grid: rgba(15, 23, 42, 0.08);
+      --chart-band: rgba(29, 95, 214, 0.06);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 6px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --transition: 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      /* Dark Theme: Crisp Alpine Night (Deep Slate Navy, zero purple) */
+      --bg-canvas: #09111E;
+      --bg-surface: #111C2E;
+      --bg-surface-2: #162338;
+      --bg-surface-muted: #1B2B44;
+      --bg-header: rgba(9, 17, 30, 0.84);
+      --border-subtle: rgba(148, 184, 232, 0.13);
+      --border-strong: rgba(148, 184, 232, 0.24);
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #A9BDD6;
+      --text-tertiary: #7C94B2;
+      --text-inverse: #09111E;
+
+      --accent-primary: #38BDF8;
+      --accent-primary-soft: rgba(56, 189, 248, 0.14);
+      --accent-cyan: #22D3EE;
+      --accent-cyan-soft: rgba(34, 211, 238, 0.14);
+      --accent-amber: #F59E0B;
+      --accent-amber-soft: rgba(245, 158, 11, 0.15);
+      --accent-teal: #2DD4BF;
+      --accent-teal-soft: rgba(45, 212, 191, 0.14);
+      --accent-rose: #FB7185;
+      --accent-rose-soft: rgba(251, 113, 133, 0.15);
+
+      --chart-temp: #38BDF8;
+      --chart-temp-2: #F59E0B;
+      --chart-chill: #2DD4BF;
+      --chart-wind: rgba(56, 189, 248, 0.24);
+      --chart-wind-active: #38BDF8;
+      --chart-grid: rgba(148, 184, 232, 0.11);
+      --chart-band: rgba(56, 189, 248, 0.07);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.34), 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-primary);
+      color: var(--text-inverse);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @media (min-width: 820px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-surface-muted);
+      color: var(--text-primary);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+      flex-shrink: 0;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .theme-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    @media (min-width: 720px) {
+      .container {
+        padding: 32px 24px 80px;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero-top-art {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 180px;
+      pointer-events: none;
+      opacity: 0.9;
+      background: linear-gradient(180deg, var(--accent-primary-soft) 0%, transparent 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      padding: 24px 20px 22px;
+    }
+
+    @media (min-width: 720px) {
+      .hero-inner {
+        padding: 32px 32px 28px;
+      }
+    }
+
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .hero-location {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 640px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-chip strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Weekend Overview Dual Cards */
+    .weekend-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .weekend-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+    }
+
+    .day-card {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      color: inherit;
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: border-color var(--transition), transform var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .day-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .day-card.active {
+      background: var(--bg-surface);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .day-date-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .day-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+    }
+
+    .day-card[data-day="sun"] .day-badge {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .day-lunar {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .day-headline {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .day-tagline {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .weather-icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--bg-surface-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .day-temps-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .temp-pair {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .temp-hi {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .temp-sep {
+      font-size: 16px;
+      color: var(--text-tertiary);
+    }
+
+    .temp-lo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .temp-note {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .ski-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+
+    .day-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mini-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mini-label {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .mini-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Section Base */
+    .section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px 18px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 720px) {
+      .section {
+        padding: 28px 30px;
+        margin-bottom: 24px;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .section-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Segmented Controls */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-surface-muted);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Chart Readout Strip */
+    .chart-readout {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .chart-readout {
+        grid-template-columns: 1.2fr repeat(5, 1fr);
+        align-items: center;
+      }
+    }
+
+    .readout-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .readout-label {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .readout-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .readout-value.primary {
+      color: var(--accent-primary);
+    }
+
+    .readout-value.chill {
+      color: var(--accent-cyan);
+    }
+
+    /* SVG Chart Container */
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--chart-temp);
+    }
+
+    .legend-swatch.dashed {
+      background: none;
+      border-top: 2px dashed var(--chart-chill);
+      height: 0;
+    }
+
+    .legend-swatch.bar {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--chart-wind-active);
+      opacity: 0.7;
+    }
+
+    .legend-swatch.band {
+      width: 12px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--chart-band);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Elevation Converter Layout */
+    .elev-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .elev-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: stretch;
+      }
+    }
+
+    .mountain-panel {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .mountain-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .station-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .station-pills {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .station-btn {
+      font-family: inherit;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .station-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .station-btn.active {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .station-btn-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .station-btn-alt {
+      display: block;
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .calc-panel {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slider-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .slider-readout {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-surface-muted);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 3px solid var(--bg-surface);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 3px solid var(--bg-surface);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .calc-stat {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+    }
+
+    .calc-stat-label {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      margin-bottom: 3px;
+    }
+
+    .calc-stat-val {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .calc-stat-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .calc-advisory {
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      line-height: 1.55;
+    }
+
+    .calc-advisory strong {
+      color: var(--text-primary);
+    }
+
+    /* Snow Conditions & Resort Specs */
+    .snow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .snow-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+      }
+    }
+
+    .snow-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .snow-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+
+    .snow-timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .snow-day-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
+    }
+
+    .snow-day-pill .sd-date {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .snow-day-pill .sd-main {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 2px 0;
+    }
+
+    .snow-day-pill .sd-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    .bullet-list strong {
+      color: var(--text-primary);
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .spec-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+    }
+
+    .spec-k {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .spec-v {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Dressing & Checklist Section */
+    .layer-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .layer-cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .layer-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .layer-step {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .layer-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .layer-rec {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-surface-muted);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent-teal);
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .reset-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .reset-btn:hover {
+      background: var(--bg-surface-muted);
+      color: var(--text-primary);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .checklist-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), opacity var(--transition);
+      user-select: none;
+    }
+
+    .check-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .check-item.checked {
+      opacity: 0.68;
+      background: var(--bg-surface-muted);
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .check-item.checked .check-box {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #FFFFFF;
+    }
+
+    .check-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .check-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+    }
+
+    .priority-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .priority-tag.urgent {
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+    }
+
+    .check-detail {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Travel & Safety Footer Cards */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .tips-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tip-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .tip-card h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tip-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Page Footer */
+    .footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .footer a {
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19L9.5 8L14 14.5L17 10.5L21 19H3Z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">雪如意滑雪场 · 周末气象站</div>
+          <div class="brand-sub">河北张家口 · 崇礼奥林匹克公园 · 1,663–2,119m</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#forecast">分时段曲线</a>
+        <a href="#elevation">海拔温差</a>
+        <a href="#snow">雪况雪道</a>
+        <a href="#gear">穿衣清单</a>
+      </nav>
+
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="切换浅色或深色模式">
+        <span id="themeIcon" aria-hidden="true"></span>
+        <span id="themeLabel">深色模式</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Weekend Overview -->
+    <section class="hero" aria-label="本周末天气总览">
+      <div class="hero-top-art" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-header">
+          <div>
+            <div class="hero-location">
+              <span>SNOW RUYI SKI RESORT</span>
+              <span>·</span>
+              <span id="weekendRangeLabel">2026年12月12日 – 12月13日</span>
+            </div>
+            <h1>崇礼雪如意 · 周末滑雪天气与雪况</h1>
+            <p class="hero-subtitle" id="heroSummaryText">
+              周中冷空气与小雪过后，本周末迎来少风干冷窗口：周六多云温和适合全天刷道，周日放晴呈「崇礼蓝」但气温明显走低，山顶体感跌破 -20℃，务必强化防寒与护目防眩。
+            </p>
+          </div>
+          <div class="meta-strip">
+            <span class="meta-chip">日场营业 <strong class="tabular">08:30–16:30</strong></span>
+            <span class="meta-chip">数据源 <strong>中央气象台 54304</strong></span>
+            <span class="meta-chip">更新 <strong id="updatedAtLabel" class="tabular">2026-12-09 15:30 CST</strong></span>
+          </div>
+        </div>
+
+        <div class="weekend-grid" id="weekendCards">
+          <!-- Populated dynamically by script -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Hourly / 3-Hourly Temp & Wind Curve -->
+    <section class="section" id="forecast" aria-labelledby="forecastTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">HOURLY TELEMETRY</div>
+          <h2 class="section-title" id="forecastTitle">分时段气温、体感与风力曲线</h2>
+          <p class="section-desc">点击或滑动查看各时段细节，可按不同雪道海拔实时换算气温、山风与体感风寒。</p>
+        </div>
+
+        <div class="control-bar">
+          <div class="segmented" role="tablist" aria-label="选择预报日期" id="chartDayTabs">
+            <button type="button" class="seg-btn active" data-mode="sat" role="tab" aria-selected="true">周六 12/12</button>
+            <button type="button" class="seg-btn" data-mode="sun" role="tab" aria-selected="false">周日 12/13</button>
+            <button type="button" class="seg-btn" data-mode="compare" role="tab" aria-selected="false">双日对比</button>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="选择曲线基准海拔" id="chartElevTabs">
+            <button type="button" class="seg-btn" data-elev="1250">城区 1250m</button>
+            <button type="button" class="seg-btn active" data-elev="1663">山脚 1663m</button>
+            <button type="button" class="seg-btn" data-elev="1890">中段 1890m</button>
+            <button type="button" class="seg-btn" data-elev="2119">山顶 2119m</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-readout" id="chartReadout" aria-live="polite">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="chart-wrap">
+        <svg id="weatherChart" class="chart-svg" viewBox="0 0 820 330" role="img" aria-label="雪如意滑雪场分时段气温与风速交互曲线图"></svg>
+      </div>
+
+      <div class="chart-legend">
+        <div class="legend-items" id="chartLegendItems">
+          <span class="legend-item"><span class="legend-swatch"></span>实测换算气温 (℃)</span>
+          <span class="legend-item"><span class="legend-swatch dashed"></span>风寒体感温度 (℃)</span>
+          <span class="legend-item"><span class="legend-swatch bar"></span>估算风速 (m/s)</span>
+          <span class="legend-item"><span class="legend-swatch band"></span>雪场营业时段 (08:30–16:30)</span>
+        </div>
+        <div id="chartHintText">提示：点击任意时间柱可锁定该时段详单</div>
+      </div>
+    </section>
+
+    <!-- Altitude Temperature & Wind-Chill Converter -->
+    <section class="section" id="elevation" aria-labelledby="elevTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">ALTITUDE LAPSE &amp; WIND CHILL</div>
+          <h2 class="section-title" id="elevTitle">海拔温差与山顶风寒换算器</h2>
+          <p class="section-desc">崇礼气象站位于城区约 1,250m，雪如意滑雪场垂直落差 452m（1,663m–2,119m），按冬季山地垂直递减率 0.6℃/100m 与山脊风速增益换算。</p>
+        </div>
+
+        <div class="control-bar">
+          <div class="segmented" id="calcDayTabs" aria-label="换算器日期">
+            <button type="button" class="seg-btn active" data-day="sat">周六 12/12</button>
+            <button type="button" class="seg-btn" data-day="sun">周日 12/13</button>
+          </div>
+          <div class="segmented" id="calcTimeTabs" aria-label="换算器时段">
+            <button type="button" class="seg-btn" data-time="08:00">08:00 开板</button>
+            <button type="button" class="seg-btn" data-time="11:00">11:00 上午</button>
+            <button type="button" class="seg-btn active" data-time="14:00">14:00 午后</button>
+            <button type="button" class="seg-btn" data-time="17:00">17:00 日落</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="elev-layout">
+        <div class="mountain-panel">
+          <svg id="mountainSvg" class="mountain-svg" viewBox="0 0 540 235" role="img" aria-label="雪如意滑雪场海拔剖面示意图"></svg>
+          <div class="station-pills" id="stationButtons">
+            <button type="button" class="station-btn" data-alt="1250">
+              <span class="station-btn-name">崇礼城区站</span>
+              <span class="station-btn-alt tabular">1,250 m · 基准</span>
+            </button>
+            <button type="button" class="station-btn" data-alt="1663">
+              <span class="station-btn-name">山脚雪具大厅</span>
+              <span class="station-btn-alt tabular">1,663 m · -2.5℃</span>
+            </button>
+            <button type="button" class="station-btn" data-alt="1890">
+              <span class="station-btn-name">半山 B 索中站</span>
+              <span class="station-btn-alt tabular">1,890 m · -3.8℃</span>
+            </button>
+            <button type="button" class="station-btn active" data-alt="2119">
+              <span class="station-btn-name">山顶 G1 顶站</span>
+              <span class="station-btn-alt tabular">2,119 m · -5.2℃</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="calc-panel">
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="elevSlider" class="slider-label">拖动设定目标海拔</label>
+              <span class="slider-readout tabular" id="sliderAltLabel">2,119 m</span>
+            </div>
+            <input type="range" id="elevSlider" min="1250" max="2150" step="1" value="2119" />
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-tertiary);" class="tabular">
+              <span>1,250m (崇礼城区)</span>
+              <span>1,663m (山脚)</span>
+              <span>2,119m (山顶)</span>
+            </div>
+          </div>
+
+          <div class="calc-results" id="calcResults">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="calc-advisory" id="calcAdvisory">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Snow Conditions & Resort Intelligence -->
+    <section class="section" id="snow" aria-labelledby="snowTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">SNOW &amp; RESORT STATUS</div>
+          <h2 class="section-title" id="snowTitle">雪况研判、雪道与运营动态</h2>
+          <p class="section-desc">结合赛前降雪记录、低温造雪窗口与 2026–2027 雪季最新运营信息。</p>
+        </div>
+      </div>
+
+      <div class="snow-grid">
+        <div class="snow-card">
+          <h3>
+            <span>本周末雪质评估 · 干爽压雪 / 轻粉</span>
+            <span class="status-tag">推荐畅滑</span>
+          </h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">
+            周三夜间至周四清晨崇礼迎来一轮约 2.1mm 小雪（高海拔山体折合 2–3cm 新雪），随后周四至周五持续 -7℃ 至 -20℃ 干冷低温，利于雪场夜间全功率补雪与压雪机精修。周末两天全天零下，雪面干爽紧实、不易化雪成冰，周日低温锁雪效果尤为出色。
+          </p>
+
+          <div class="snow-timeline">
+            <div class="snow-day-pill">
+              <div class="sd-date">12/09–10 周三夜至周四</div>
+              <div class="sd-main">小雪补充 ~2–3cm</div>
+              <div class="sd-sub tabular">降水 2.1mm · 西北风3-4级</div>
+            </div>
+            <div class="snow-day-pill">
+              <div class="sd-date">12/11 周五（赛前）</div>
+              <div class="sd-main">晴冷高效造雪</div>
+              <div class="sd-sub tabular">-7℃ / -17℃ · 微风压雪</div>
+            </div>
+            <div class="snow-day-pill">
+              <div class="sd-date">12/12–13 本周末</div>
+              <div class="sd-main">无新雪 · 优质机压面</div>
+              <div class="sd-sub tabular">雪温约 -10℃ ~ -18℃</div>
+            </div>
+          </div>
+
+          <ul class="bullet-list">
+            <li><strong>近期赛事背书：</strong>2026–2027 赛季国际雪联（FIS）单板滑雪平行项目世界杯已于 11 月底在雪如意滑雪场圆满收官，雪道平整度与雪质均按国际赛事级标准维护。</li>
+            <li><strong>打蜡建议：</strong>周末表层雪温偏低（尤其周日可达 -14℃ 以下），建议提前打<strong>低温干冷蜡（CH4 / 绿色低温蜡，适用 -10℃ ~ -20℃）</strong>以降低干粉摩擦阻力。</li>
+            <li><strong>夕阳派对亮点：</strong>雪如意拥有崇礼稀缺的西向与西南向雪道，周末日落时间为 <strong>16:52</strong>，建议 15:45–16:25 留一趟 G1 顶站下行，沉浸式欣赏冬奥「雪如意」与落日余晖。</li>
+          </ul>
+        </div>
+
+        <div class="snow-card">
+          <h3>
+            <span>雪如意滑雪场核心参数</span>
+            <span class="status-tag" style="background:var(--accent-primary-soft);color:var(--accent-primary);">26–27雪季</span>
+          </h3>
+
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="spec-k">海拔区间</div>
+              <div class="spec-v tabular">1,663–2,119m</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-k">最大垂直落差</div>
+              <div class="spec-v tabular">452 m</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-k">雪道规模</div>
+              <div class="spec-v tabular">24+条 · ~25km</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-k">高铁接驳</div>
+              <div class="spec-v">太子城站 15分钟</div>
+            </div>
+          </div>
+
+          <ul class="bullet-list">
+            <li><strong>新手友好：</strong>A1 初级观景道长达 <strong>3,518m</strong>、平均坡度 7.4°、宽 36m，可直接从山顶畅滑至山脚；另有 B10/B11 宽阔练习道与魔毯区。</li>
+            <li><strong>进阶与公园：</strong>A5/C8/C9 等中高级道坡度均匀开阔（11°–16.7°），且配有泰格岭共建的专业单板地形公园。</li>
+            <li><strong>缆车风控：</strong>本周末城区与山谷整体微风（1.6–3.3 m/s），山顶阵风约 3–4 级，<strong>高速箱式缆车与吊椅缆车受大风停运风险极低</strong>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layering Guide & Interactive Packing Checklist -->
+    <section class="section" id="gear" aria-labelledby="gearTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">LAYERING &amp; PACKING CHECKLIST</div>
+          <h2 class="section-title" id="gearTitle">分日穿衣方案与出发核对清单</h2>
+          <p class="section-desc">周六与周日白天气温相差约 6℃，请按出行日期与个人耐寒度切换推荐配置，勾选状态将自动保存。</p>
+        </div>
+
+        <div class="control-bar">
+          <div class="segmented" id="gearDayTabs" aria-label="穿衣方案日期">
+            <button type="button" class="seg-btn active" data-day="sat">周六方案 (温和多云)</button>
+            <button type="button" class="seg-btn" data-day="sun">周日方案 (寒晴强光)</button>
+          </div>
+          <div class="segmented" id="gearColdTabs" aria-label="体感偏好">
+            <button type="button" class="seg-btn active" data-cold="normal">标准体感</button>
+            <button type="button" class="seg-btn" data-cold="warm">怕冷加强版</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer-cards" id="layerCards">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="checklist-header">
+        <div class="progress-wrap">
+          <span class="progress-text" id="checkProgressText">打包进度 0 / 12</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="checkProgressFill"></div>
+          </div>
+        </div>
+        <button type="button" class="reset-btn" id="resetChecklistBtn">重置勾选</button>
+      </div>
+
+      <div class="checklist-grid" id="checklistGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Practical Travel & Safety Tips -->
+    <section class="section" aria-label="出行与安全贴士">
+      <div class="section-head" style="margin-bottom:14px;">
+        <div>
+          <div class="section-kicker">TRAVEL &amp; SAFETY BRIEF</div>
+          <h2 class="section-title">交通接驳与极寒防坑贴士</h2>
+        </div>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4>高铁与免费接驳</h4>
+          <p>北京北 / 清河站乘京张高铁约 1 小时直达<strong>太子城站</strong>，出站右侧接驳中心乘雪如意免费摆渡车约 15 分钟直达雪具大厅；自驾走京礼高速太子城出口下，周三雪后山区背阴路段易有暗冰，务必备雪地胎或谨慎控速。</p>
+        </div>
+        <div class="tip-card">
+          <h4>电子设备低温续命</h4>
+          <p>周日山顶实际气温 -13℃ ~ -20℃，手机锂电池暴露在冷风中极易瞬掉电。建议将手机放入雪服<strong>贴身内袋</strong>，并在手机壳背面贴一片暖宝宝；运动相机备用电池随身保温存放。</p>
+        </div>
+        <div class="tip-card">
+          <h4>高原干燥与雪盲防护</h4>
+          <p>周日全天晴朗无云（云量 &lt;10%），雪面紫外线反射极强且午间湿度低至 48%。务必涂抹 <strong>SPF30+ 高倍防晒霜 + 润唇膏</strong>，全天佩戴防紫外线雪镜，切勿在雪道上长时间摘镜直视强光。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        数据来源：<a href="https://www.nmc.cn/publish/forecast/AHE/chongli.html" target="_blank" rel="noopener noreferrer">中央气象台（崇礼 54304）</a> ·
+        <a href="https://www.weather.com.cn/weather/101090314.shtml" target="_blank" rel="noopener noreferrer">中国天气网</a> · 雪场公开雪道参数
+      </div>
+      <div>
+        海拔温差与风寒为气象模型估算值，缆车实时开停与雪道开放请以「张家口崇礼奥林匹克公园」官方当日公告为准。
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       FORECAST_DATA — Weekly Auto-Updated Structured Dataset
+       Last Updated: 2026-12-09 15:30 CST (Beijing Time)
+       Source: NMC / CMA Chongli Station (54304, ~1,250m)
+       ========================================================================= */
+    const FORECAST_DATA = {
+      updatedAt: "2026-12-09 15:30 CST",
+      weekendRange: "2026年12月12日 – 12月13日",
+      heroSummary:
+        "周中冷空气与小雪过后，本周末迎来少风干冷窗口：周六多云温和适合全天刷道，周日放晴呈「崇礼蓝」但气温明显走低，山顶体感跌破 -20℃，务必强化防寒与护目防眩。",
+      refElev: 1250,
+      resort: {
+        baseElev: 1663,
+        midElev: 1890,
+        summitElev: 2119,
+        openHours: [8.5, 16.5],
+      },
+      days: {
+        sat: {
+          key: "sat",
+          shortLabel: "周六 12/12",
+          dateStr: "12月12日 周六",
+          lunar: "农历十月廿九",
+          condition: "多云",
+          icon: "partly-cloudy",
+          tagline: "温和少风 · 柔光全天畅滑首选日",
+          townHigh: -2,
+          townLow: -17,
+          precipProb: 0,
+          snowfallCm: 0,
+          sunrise: "07:28",
+          sunset: "16:52",
+          windSummary: "西南风 2级 (微风)",
+          skiScore: "9.2 / 10 极佳",
+          slots: [
+            { time: "05:00", hour: 5,  temp: -16.2, wind: 3.1, dir: "东南风", deg: 135, hum: 80, cloud: 10, pres: 884.0, note: "清晨极寒，山体高效造雪压雪窗口" },
+            { time: "08:00", hour: 8,  temp: -15.1, wind: 3.1, dir: "东南风", deg: 135, hum: 55, cloud: 10, pres: 883.7, note: "08:30 开板头趟面条雪极佳，初上缆车偏冷" },
+            { time: "11:00", hour: 11, temp: -7.4,  wind: 1.6, dir: "西南风", deg: 225, hum: 61, cloud: 22, pres: 885.4, note: "明显回暖且风速极轻，全天最舒适练活时段" },
+            { time: "14:00", hour: 14, temp: -2.9,  wind: 3.3, dir: "西南风", deg: 225, hum: 70, cloud: 28, pres: 883.5, note: "午后达日间高点，柔光多云不晃眼，雪面依旧干爽" },
+            { time: "17:00", hour: 17, temp: -6.6,  wind: 2.6, dir: "南风",   deg: 180, hum: 79, cloud: 10, pres: 884.0, note: "16:30 停场、16:52 日落，收板后降温加快注意添衣" },
+            { time: "20:00", hour: 20, temp: -8.3,  wind: 1.4, dir: "东风",   deg: 90,  hum: 81, cloud: 10, pres: 885.9, note: "夜间微风晴冷，适合小镇温泉或火锅休整" },
+            { time: "23:00", hour: 23, temp: -10.1, wind: 3.3, dir: "东风",   deg: 90,  hum: 83, cloud: 10, pres: 887.5, note: "冷空气开始渗透，次日早晨将明显走低" },
+          ],
+        },
+        sun: {
+          key: "sun",
+          shortLabel: "周日 12/13",
+          dateStr: "12月13日 周日",
+          lunar: "农历十月三十",
+          condition: "晴",
+          icon: "sunny",
+          tagline: "纯净崇礼蓝 · 低温干粉需强化防寒",
+          townHigh: -8,
+          townLow: -21,
+          precipProb: 0,
+          snowfallCm: 0,
+          sunrise: "07:29",
+          sunset: "16:52",
+          windSummary: "东北风 2级 (微风)",
+          skiScore: "8.6 / 10 晴冷干粉",
+          slots: [
+            { time: "05:00", hour: 5,  temp: -17.5, wind: 2.5, dir: "东风",   deg: 90,  hum: 86, cloud: 10, pres: 887.2, note: "晨间低温锁定极佳干粉，出发前车辆充分热车" },
+            { time: "08:00", hour: 8,  temp: -15.0, wind: 2.6, dir: "东风",   deg: 90,  hum: 66, cloud: 10, pres: 888.0, note: "山顶开板体感低于 -25℃，建议 09:30 后再上山顶" },
+            { time: "11:00", hour: 11, temp: -10.2, wind: 1.8, dir: "东北风", deg: 45,  hum: 48, cloud: 4,  pres: 889.7, note: "万里无云「崇礼蓝」，雪面出片率拉满，注意雪镜防眩" },
+            { time: "14:00", hour: 14, temp: -8.2,  wind: 3.3, dir: "东北风", deg: 45,  hum: 55, cloud: 4,  pres: 888.4, note: "全天最暖窗口，但山顶仍约 -13℃，切忌长时间静坐" },
+            { time: "17:00", hour: 17, temp: -9.7,  wind: 2.3, dir: "东北风", deg: 45,  hum: 68, cloud: 10, pres: 889.2, note: "日落后气温断崖式下跌，返程赶高铁提前穿厚羽绒" },
+            { time: "20:00", hour: 20, temp: -21.6, wind: 1.6, dir: "东风",   deg: 90,  hum: 78, cloud: 10, pres: 890.9, note: "严寒辐射降温，夜间低至 -21℃ 以下" },
+            { time: "23:00", hour: 23, temp: -20.3, wind: 3.3, dir: "东风",   deg: 90,  hum: 81, cloud: 10, pres: 891.2, note: "极寒晴夜，室外暴露皮肤有冻伤风险" },
+          ],
+        },
+      },
+    };
+
+    /* =========================================================================
+       Physics & Meteorological Helper Functions
+       ========================================================================= */
+    function adjustTempForElev(townTemp, elev) {
+      const delta = (elev - FORECAST_DATA.refElev) * 0.006;
+      return +(townTemp - delta).toFixed(1);
+    }
+
+    function adjustWindForElev(townWind, elev) {
+      const ratio = Math.max(0, (elev - FORECAST_DATA.refElev) / (FORECAST_DATA.resort.summitElev - FORECAST_DATA.refElev));
+      const factor = 1 + ratio * 0.55;
+      return +(townWind * factor).toFixed(1);
+    }
+
+    function calcWindChill(tempC, windMs) {
+      const vKmh = windMs * 3.6;
+      if (tempC <= 10 && vKmh > 4.8) {
+        const vPow = Math.pow(vKmh, 0.16);
+        const wc = 13.12 + 0.6215 * tempC - 11.37 * vPow + 0.3965 * tempC * vPow;
+        return +wc.toFixed(1);
+      }
+      return +tempC.toFixed(1);
+    }
+
+    function beaufortLevel(ms) {
+      if (ms < 0.3) return "0级 无风";
+      if (ms < 1.6) return "1级 软风";
+      if (ms < 3.4) return "2级 轻风";
+      if (ms < 5.5) return "3级 微风";
+      if (ms < 8.0) return "4级 和风";
+      if (ms < 10.8) return "5级 清风";
+      if (ms < 13.9) return "6级 强风";
+      return "7级+ 疾风";
+    }
+
+    function getElevName(alt) {
+      if (alt <= 1350) return "崇礼城区气象站";
+      if (alt <= 1760) return "山脚雪具大厅区";
+      if (alt <= 1990) return "半山雪道 / B 索区";
+      return "山顶 G1 顶站区";
+    }
+
+    function formatSigned(val) {
+      const n = Number(val);
+      return (n > 0 ? "+" : "") + n.toFixed(1) + "℃";
+    }
+
+    function weatherSvg(type, size = 28) {
+      if (type === "sunny") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--accent-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4.5" fill="var(--accent-amber-soft)"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+        </svg>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v1.5M18.4 5.6l-1.1 1.1M21 12h-1.5" stroke="var(--accent-amber)"/>
+        <path d="M15.8 9.2a3.6 3.6 0 0 0-5.4-1.4" stroke="var(--accent-amber)"/>
+        <path d="M7.5 19h9.2a3.8 3.8 0 0 0 .4-7.6 5.2 5.2 0 0 0-10-1.1A3.6 3.6 0 0 0 7.5 19Z" fill="var(--accent-primary-soft)"/>
+      </svg>`;
+    }
+
+    /* =========================================================================
+       Application State
+       ========================================================================= */
+    const state = {
+      theme: "light",
+      activeHeroDay: "sat",
+      chartMode: "sat",       // "sat" | "sun" | "compare"
+      chartElev: 1663,        // 1250 | 1663 | 1890 | 2119
+      chartSelectedIdx: 3,    // default 14:00 (index 3)
+      calcDay: "sat",
+      calcTime: "14:00",
+      calcElev: 2119,
+      gearDay: "sat",
+      gearCold: "normal",     // "normal" | "warm"
+      checkedItems: {},
+    };
+
+    const STORAGE_KEY_CHECKLIST = "snow_ruyi_checklist_v1";
+    const STORAGE_KEY_THEME = "snow_ruyi_theme_v1";
+
+    /* =========================================================================
+       Theme Management
+       ========================================================================= */
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEY_THEME);
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setTheme(saved || (prefersDark ? "dark" : "light"), false);
+
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+          if (!localStorage.getItem(STORAGE_KEY_THEME)) {
+            setTheme(e.matches ? "dark" : "light", false);
+          }
+        });
+      }
+    }
+
+    function setTheme(theme, persist = true) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      if (persist) localStorage.setItem(STORAGE_KEY_THEME, theme);
+
+      const meta = document.getElementById("themeColorMeta");
+      meta.setAttribute("content", theme === "dark" ? "#09111E" : "#F3F6FA");
+
+      const iconEl = document.getElementById("themeIcon");
+      const labelEl = document.getElementById("themeLabel");
+      if (theme === "dark") {
+        iconEl.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+        labelEl.textContent = "浅色模式";
+      } else {
+        iconEl.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+        labelEl.textContent = "深色模式";
+      }
+    }
+
+    /* =========================================================================
+       Render Hero Weekend Cards
+       ========================================================================= */
+    function renderWeekendCards() {
+      document.getElementById("weekendRangeLabel").textContent = FORECAST_DATA.weekendRange;
+      document.getElementById("heroSummaryText").textContent = FORECAST_DATA.heroSummary;
+      document.getElementById("updatedAtLabel").textContent = FORECAST_DATA.updatedAt;
+
+      const wrap = document.getElementById("weekendCards");
+      wrap.innerHTML = ["sat", "sun"].map((key) => {
+        const d = FORECAST_DATA.days[key];
+        const baseHi = adjustTempForElev(d.townHigh, FORECAST_DATA.resort.baseElev);
+        const baseLo = adjustTempForElev(d.townLow, FORECAST_DATA.resort.baseElev);
+        const summitMidday = adjustTempForElev(d.slots[3].temp, FORECAST_DATA.resort.summitElev);
+        const summitWind = adjustWindForElev(d.slots[3].wind, FORECAST_DATA.resort.summitElev);
+        const summitChill = calcWindChill(summitMidday, summitWind);
+        const activeClass = state.activeHeroDay === key ? "active" : "";
+
+        return `
+          <button type="button" class="day-card ${activeClass}" data-day="${key}" aria-pressed="${state.activeHeroDay === key}">
+            <div class="day-card-top">
+              <div>
+                <div class="day-date-row">
+                  <span class="day-badge">${d.dateStr}</span>
+                  <span class="day-lunar">${d.lunar}</span>
+                </div>
+                <div class="day-headline">${d.condition} · 雪场山脚 <span class="tabular">${Math.round(baseHi)}° / ${Math.round(baseLo)}°C</span></div>
+                <div class="day-tagline">${d.tagline}</div>
+              </div>
+              <div class="weather-icon-wrap">${weatherSvg(d.icon, 28)}</div>
+            </div>
+
+            <div class="day-temps-row">
+              <div>
+                <div class="temp-pair tabular">
+                  <span class="temp-hi">${d.townHigh}℃</span>
+                  <span class="temp-sep">/</span>
+                  <span class="temp-lo">${d.townLow}℃</span>
+                </div>
+                <div class="temp-note">崇礼城区气象站基准 (1,250m)</div>
+              </div>
+              <span class="ski-score">滑雪指数 ${d.skiScore}</span>
+            </div>
+
+            <div class="day-metrics">
+              <div class="mini-metric">
+                <span class="mini-label">山顶午后体感</span>
+                <span class="mini-val tabular">${summitChill}℃</span>
+              </div>
+              <div class="mini-metric">
+                <span class="mini-label">风向与风力</span>
+                <span class="mini-val">${d.windSummary}</span>
+              </div>
+              <div class="mini-metric">
+                <span class="mini-label">日出 / 日落</span>
+                <span class="mini-val tabular">${d.sunrise} / ${d.sunset}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".day-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const day = btn.dataset.day;
+          state.activeHeroDay = day;
+          state.chartMode = day;
+          state.calcDay = day;
+          state.gearDay = day;
+          syncAllControls();
+          renderAll();
+        });
+      });
+    }
+
+    /* =========================================================================
+       Render Interactive SVG Weather Chart
+       ========================================================================= */
+    function buildSmoothPath(points) {
+      if (!points.length) return "";
+      if (points.length === 1) return `M ${points[0].x} ${points[0].y}`;
+      let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[i === 0 ? i : i - 1];
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const p3 = points[i + 2 < points.length ? i + 2 : i + 1];
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function renderWeatherChart() {
+      const svg = document.getElementById("weatherChart");
+      const readout = document.getElementById("chartReadout");
+      const legendEl = document.getElementById("chartLegendItems");
+      const elev = state.chartElev;
+      const mode = state.chartMode;
+
+      const W = 820, H = 330;
+      const padL = 52, padR = 30, padT = 26, padB = 96;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const windTop = H - padB + 22;
+      const windMaxH = 44;
+
+      const satSlots = FORECAST_DATA.days.sat.slots.map((s) => {
+        const t = adjustTempForElev(s.temp, elev);
+        const w = adjustWindForElev(s.wind, elev);
+        return { ...s, elevTemp: t, elevWind: w, chill: calcWindChill(t, w) };
+      });
+      const sunSlots = FORECAST_DATA.days.sun.slots.map((s) => {
+        const t = adjustTempForElev(s.temp, elev);
+        const w = adjustWindForElev(s.wind, elev);
+        return { ...s, elevTemp: t, elevWind: w, chill: calcWindChill(t, w) };
+      });
+
+      const activeSlots = mode === "sun" ? sunSlots : satSlots;
+      const n = activeSlots.length;
+      const xFor = (i) => padL + (plotW * i) / (n - 1);
+
+      // Compute Y scale across relevant curves
+      let allTemps = [];
+      if (mode === "compare") {
+        allTemps = [...satSlots.map((s) => s.elevTemp), ...sunSlots.map((s) => s.elevTemp)];
+      } else {
+        allTemps = [...activeSlots.map((s) => s.elevTemp), ...activeSlots.map((s) => s.chill)];
+      }
+      const rawMax = Math.max(...allTemps);
+      const rawMin = Math.min(...allTemps);
+      const yMax = Math.ceil((rawMax + 3) / 5) * 5;
+      const yMin = Math.floor((rawMin - 3) / 5) * 5;
+      const yFor = (t) => padT + ((yMax - t) / (yMax - yMin)) * plotH;
+
+      // Operating hours highlight band (08:30 to 16:30 within 05:00..23:00 linear 3h grid)
+      const hourToX = (hr) => padL + ((hr - 5) / (23 - 5)) * plotW;
+      const bandX1 = hourToX(8.5);
+      const bandX2 = hourToX(16.5);
+
+      let markup = `
+        <defs>
+          <linearGradient id="tempAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--chart-temp)" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="var(--chart-temp)" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+      `;
+
+      // Operating hours shaded band
+      markup += `
+        <rect x="${bandX1.toFixed(1)}" y="${padT}" width="${(bandX2 - bandX1).toFixed(1)}" height="${plotH}" rx="8" fill="var(--chart-band)"/>
+        <text x="${((bandX1 + bandX2) / 2).toFixed(1)}" y="${padT + 14}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-tertiary)">雪场日场营业 08:30–16:30</text>
+      `;
+
+      // Horizontal Y grid lines (every 5°C)
+      for (let t = yMin; t <= yMax; t += 5) {
+        const y = yFor(t);
+        const isZero = t === 0;
+        markup += `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"
+            stroke="var(--chart-grid)" stroke-width="${isZero ? 1.5 : 1}" ${isZero ? 'stroke-dasharray="4 3"' : ""}/>
+          <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--text-tertiary)" class="tabular">${t}°</text>
+        `;
+      }
+
+      if (mode === "compare") {
+        const satPts = satSlots.map((s, i) => ({ x: xFor(i), y: yFor(s.elevTemp), s }));
+        const sunPts = sunSlots.map((s, i) => ({ x: xFor(i), y: yFor(s.elevTemp), s }));
+        const satPath = buildSmoothPath(satPts);
+        const sunPath = buildSmoothPath(sunPts);
+
+        markup += `
+          <path d="${satPath}" fill="none" stroke="var(--chart-temp)" stroke-width="3" stroke-linecap="round"/>
+          <path d="${sunPath}" fill="none" stroke="var(--chart-temp-2)" stroke-width="3" stroke-linecap="round"/>
+        `;
+
+        // Active vertical guide
+        const selX = xFor(state.chartSelectedIdx);
+        markup += `<line x1="${selX}" y1="${padT}" x2="${selX}" y2="${padT + plotH}" stroke="var(--accent-primary)" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+
+        satPts.forEach((p, i) => {
+          const isSel = i === state.chartSelectedIdx;
+          markup += `
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 6 : 4}" fill="var(--bg-surface)" stroke="var(--chart-temp)" stroke-width="${isSel ? 3 : 2.2}"/>
+            <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${isSel ? 800 : 600}" fill="var(--chart-temp)" class="tabular">${p.s.elevTemp}°</text>
+          `;
+        });
+        sunPts.forEach((p, i) => {
+          const isSel = i === state.chartSelectedIdx;
+          const satY = satPts[i].y;
+          const labelOffset = Math.abs(p.y - satY) < 18 ? 19 : 16;
+          markup += `
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 6 : 4}" fill="var(--bg-surface)" stroke="var(--chart-temp-2)" stroke-width="${isSel ? 3 : 2.2}"/>
+            <text x="${p.x.toFixed(1)}" y="${(p.y + labelOffset).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${isSel ? 800 : 600}" fill="var(--chart-temp-2)" class="tabular">${p.s.elevTemp}°</text>
+          `;
+        });
+
+        // Wind comparison mini bars
+        const maxW = 7.5;
+        satSlots.forEach((s, i) => {
+          const x = xFor(i);
+          const h1 = Math.max(6, (s.elevWind / maxW) * windMaxH);
+          const h2 = Math.max(6, (sunSlots[i].elevWind / maxW) * windMaxH);
+          const isSel = i === state.chartSelectedIdx;
+          markup += `
+            <rect x="${(x - 13).toFixed(1)}" y="${(windTop + windMaxH - h1).toFixed(1)}" width="11" height="${h1.toFixed(1)}" rx="3" fill="var(--chart-temp)" opacity="${isSel ? 0.9 : 0.42}"/>
+            <rect x="${(x + 2).toFixed(1)}" y="${(windTop + windMaxH - h2).toFixed(1)}" width="11" height="${h2.toFixed(1)}" rx="3" fill="var(--chart-temp-2)" opacity="${isSel ? 0.9 : 0.42}"/>
+            <text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="${isSel ? 700 : 500}" fill="${isSel ? "var(--text-primary)" : "var(--text-tertiary)"}" class="tabular">${s.time}</text>
+          `;
+        });
+
+        legendEl.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-temp)"></span>周六 12/12 气温与风速</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-temp-2)"></span>周日 12/13 气温与风速</span>
+          <span class="legend-item"><span class="legend-swatch band"></span>雪场营业时段 (08:30–16:30)</span>
+        `;
+
+        const sSat = satSlots[state.chartSelectedIdx];
+        const sSun = sunSlots[state.chartSelectedIdx];
+        const diff = (sSun.elevTemp - sSat.elevTemp).toFixed(1);
+        readout.innerHTML = `
+          <div class="readout-item">
+            <span class="readout-label">对比时段 · ${getElevName(elev)} (${elev}m)</span>
+            <span class="readout-value tabular">${sSat.time} 双日对比</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">周六气温 / 体感</span>
+            <span class="readout-value primary tabular">${sSat.elevTemp}℃ / ${sSat.chill}℃</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">周日期温 / 体感</span>
+            <span class="readout-value tabular" style="color:var(--accent-amber)">${sSun.elevTemp}℃ / ${sSun.chill}℃</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">周日较周六温差</span>
+            <span class="readout-value tabular">${diff > 0 ? "+" + diff : diff}℃</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">周六 / 周日风速</span>
+            <span class="readout-value tabular">${sSat.elevWind} / ${sSun.elevWind} m/s</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">云量 (周六 vs 周日)</span>
+            <span class="readout-value tabular">${sSat.cloud}% vs ${sSun.cloud}%</span>
+          </div>
+        `;
+      } else {
+        // Single day: Temp curve + Area + Wind Chill curve + Wind bars
+        const tempPts = activeSlots.map((s, i) => ({ x: xFor(i), y: yFor(s.elevTemp), s }));
+        const chillPts = activeSlots.map((s, i) => ({ x: xFor(i), y: yFor(s.chill), s }));
+        const tempPath = buildSmoothPath(tempPts);
+        const chillPath = buildSmoothPath(chillPts);
+        const areaPath = `${tempPath} L ${tempPts[n - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${tempPts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+        markup += `
+          <path d="${areaPath}" fill="url(#tempAreaGrad)"/>
+          <path d="${chillPath}" fill="none" stroke="var(--chart-chill)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+          <path d="${tempPath}" fill="none" stroke="var(--chart-temp)" stroke-width="3" stroke-linecap="round"/>
+        `;
+
+        // Active vertical guide
+        const selX = xFor(state.chartSelectedIdx);
+        markup += `<line x1="${selX}" y1="${padT}" x2="${selX}" y2="${padT + plotH}" stroke="var(--accent-primary)" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+
+        tempPts.forEach((p, i) => {
+          const isSel = i === state.chartSelectedIdx;
+          const cp = chillPts[i];
+          markup += `
+            <circle cx="${cp.x.toFixed(1)}" cy="${cp.y.toFixed(1)}" r="${isSel ? 4.8 : 3.2}" fill="var(--bg-surface)" stroke="var(--chart-chill)" stroke-width="2"/>
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 6.5 : 4.2}" fill="var(--bg-surface)" stroke="var(--chart-temp)" stroke-width="${isSel ? 3 : 2.3}"/>
+            <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="${isSel ? 800 : 600}" fill="var(--text-primary)" class="tabular">${p.s.elevTemp}°</text>
+            <text x="${cp.x.toFixed(1)}" y="${(cp.y + 15).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="${isSel ? 700 : 500}" fill="var(--chart-chill)" class="tabular">${cp.s.chill}°</text>
+          `;
+        });
+
+        // Wind speed bars + direction labels
+        const maxW = 7.5;
+        activeSlots.forEach((s, i) => {
+          const x = xFor(i);
+          const barH = Math.max(8, (s.elevWind / maxW) * windMaxH);
+          const isSel = i === state.chartSelectedIdx;
+          const barY = windTop + windMaxH - barH;
+          markup += `
+            <rect x="${(x - 14).toFixed(1)}" y="${barY.toFixed(1)}" width="28" height="${barH.toFixed(1)}" rx="5"
+              fill="${isSel ? "var(--chart-wind-active)" : "var(--chart-wind)"}"/>
+            <text x="${x.toFixed(1)}" y="${(barY - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="${isSel ? 700 : 500}" fill="${isSel ? "var(--accent-cyan)" : "var(--text-tertiary)"}" class="tabular">${s.elevWind}m/s</text>
+            <text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="${isSel ? 700 : 500}" fill="${isSel ? "var(--text-primary)" : "var(--text-tertiary)"}" class="tabular">${s.time}</text>
+          `;
+        });
+
+        legendEl.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch"></span>${elev}m 换算气温 (℃)</span>
+          <span class="legend-item"><span class="legend-swatch dashed"></span>风寒体感温度 (℃)</span>
+          <span class="legend-item"><span class="legend-swatch bar"></span>估算风速 (m/s)</span>
+          <span class="legend-item"><span class="legend-swatch band"></span>雪场营业时段 (08:30–16:30)</span>
+        `;
+
+        const sel = activeSlots[state.chartSelectedIdx];
+        const dayObj = FORECAST_DATA.days[mode];
+        readout.innerHTML = `
+          <div class="readout-item">
+            <span class="readout-label">${dayObj.shortLabel} · ${getElevName(elev)}</span>
+            <span class="readout-value tabular">${sel.time} (${elev}m)</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">换算气温</span>
+            <span class="readout-value primary tabular">${sel.elevTemp}℃</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">风寒体感</span>
+            <span class="readout-value chill tabular">${sel.chill}℃</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">估算风力</span>
+            <span class="readout-value tabular">${sel.elevWind} m/s · ${sel.dir}</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">相对湿度 / 云量</span>
+            <span class="readout-value tabular">${sel.hum}% / ${sel.cloud}%</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">时段滑雪提示</span>
+            <span class="readout-value" style="font-size:12.5px;font-weight:600;">${sel.note}</span>
+          </div>
+        `;
+      }
+
+      // Interactive invisible hit zones for each slot
+      const colW = plotW / (n - 1);
+      activeSlots.forEach((s, i) => {
+        const cx = xFor(i);
+        const rx = Math.max(0, cx - colW / 2);
+        const rw = i === 0 || i === n - 1 ? colW / 2 + 24 : colW;
+        markup += `<rect class="chart-hit" data-idx="${i}" x="${rx.toFixed(1)}" y="0" width="${rw.toFixed(1)}" height="${H}" fill="transparent" style="cursor:pointer;"/>`;
+      });
+
+      svg.innerHTML = markup;
+      svg.querySelectorAll(".chart-hit").forEach((el) => {
+        const select = () => {
+          const idx = Number(el.dataset.idx);
+          if (idx !== state.chartSelectedIdx) {
+            state.chartSelectedIdx = idx;
+            renderWeatherChart();
+          }
+        };
+        el.addEventListener("mouseenter", select);
+        el.addEventListener("click", select);
+      });
+    }
+
+    /* =========================================================================
+       Render Elevation Converter & Mountain Profile SVG
+       ========================================================================= */
+    function renderElevationConverter() {
+      const dayObj = FORECAST_DATA.days[state.calcDay];
+      const slot = dayObj.slots.find((s) => s.time === state.calcTime) || dayObj.slots[3];
+      const alt = state.calcElev;
+
+      const localTemp = adjustTempForElev(slot.temp, alt);
+      const localWind = adjustWindForElev(slot.wind, alt);
+      const localChill = calcWindChill(localTemp, localWind);
+      const diffFromTown = +(localTemp - slot.temp).toFixed(1);
+      const bf = beaufortLevel(localWind);
+
+      document.getElementById("sliderAltLabel").textContent = `${alt.toLocaleString()} m`;
+
+      // Highlight matching station button
+      document.querySelectorAll("#stationButtons .station-btn").forEach((b) => {
+        b.classList.toggle("active", Math.abs(Number(b.dataset.alt) - alt) <= 20);
+      });
+
+      // Frostbite / comfort assessment
+      let riskLevel = "舒适可控";
+      let advisoryHtml = "";
+      if (localChill <= -22) {
+        riskLevel = "严寒警觉";
+        advisoryHtml = `<strong>严寒提示（体感 ${localChill}℃）：</strong>高海拔低温叠加山风，裸露皮肤 20–30 分钟即有冻伤风险。乘缆车务必拉紧防风面罩，建议在雪鞋趾尖与手套内贴暖贴，并增加羽绒内胆。`;
+      } else if (localChill <= -15) {
+        riskLevel = "寒冷注意保暖";
+        advisoryHtml = `<strong>防寒提示（体感 ${localChill}℃）：</strong>处于崇礼典型干冷区间，滑行时体热充足但静坐缆车易觉透风。推荐美利奴保暖内层 + 中厚抓绒/轻量羽绒 + 硬壳防风外套，佩戴防风护脸。`;
+      } else {
+        riskLevel = "适宜畅滑";
+        advisoryHtml = `<strong>舒适畅滑（体感 ${localChill}℃）：</strong>温度与风力配合理想，雪质干爽且肢体灵活度高。常规三层穿衣即可，滑行出汗后注意在休息大厅拉开腋下拉链及时排湿。`;
+      }
+
+      document.getElementById("calcResults").innerHTML = `
+        <div class="calc-stat">
+          <div class="calc-stat-label">目标海拔气温</div>
+          <div class="calc-stat-val tabular" style="color:var(--accent-primary)">${localTemp}℃</div>
+          <div class="calc-stat-sub tabular">较城区 ${formatSigned(diffFromTown)}</div>
+        </div>
+        <div class="calc-stat">
+          <div class="calc-stat-label">山风体感 (Wind Chill)</div>
+          <div class="calc-stat-val tabular" style="color:var(--accent-cyan)">${localChill}℃</div>
+          <div class="calc-stat-sub">${riskLevel}</div>
+        </div>
+        <div class="calc-stat">
+          <div class="calc-stat-label">估算山体风速</div>
+          <div class="calc-stat-val tabular">${localWind} m/s</div>
+          <div class="calc-stat-sub">${slot.dir} · ${bf}</div>
+        </div>
+        <div class="calc-stat">
+          <div class="calc-stat-label">所在位置区域</div>
+          <div class="calc-stat-val" style="font-size:15px;line-height:1.35;margin-top:4px;">${getElevName(alt)}</div>
+          <div class="calc-stat-sub tabular">${dayObj.shortLabel} ${slot.time}</div>
+        </div>
+      `;
+
+      document.getElementById("calcAdvisory").innerHTML = advisoryHtml;
+
+      // Render Mountain Slope SVG
+      const svg = document.getElementById("mountainSvg");
+      const mW = 540, mH = 235;
+      const minAlt = 1250, maxAlt = 2150;
+      const altToX = (a) => 42 + ((a - minAlt) / (maxAlt - minAlt)) * 456;
+      const altToY = (a) => 195 - ((a - minAlt) / (maxAlt - minAlt)) * 145;
+
+      const pts = [1250, 1663, 1890, 2119];
+      const ptCoords = pts.map((a) => ({ a, x: altToX(a), y: altToY(a), t: adjustTempForElev(slot.temp, a) }));
+      const curX = altToX(alt);
+      const curY = altToY(alt);
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="mtnFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0.03"/>
+          </linearGradient>
+        </defs>
+        <!-- Reference horizontal dashed altitude lines -->
+        <line x1="30" y1="${altToY(2119).toFixed(1)}" x2="510" y2="${altToY(2119).toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>
+        <line x1="30" y1="${altToY(1663).toFixed(1)}" x2="510" y2="${altToY(1663).toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>
+        <line x1="30" y1="${altToY(1250).toFixed(1)}" x2="510" y2="${altToY(1250).toFixed(1)}" stroke="var(--chart-grid)"/>
+
+        <!-- Mountain body silhouette -->
+        <path d="M 30 205 L 42 ${altToY(1250).toFixed(1)} L ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)} L ${altToX(1890).toFixed(1)} ${altToY(1890).toFixed(1)} L ${altToX(2119).toFixed(1)} ${altToY(2119).toFixed(1)} L 515 62 L 515 205 Z"
+          fill="url(#mtnFill)"/>
+        <!-- Ski slope line (1663m -> 2119m) -->
+        <path d="M 42 ${altToY(1250).toFixed(1)} L ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)}"
+          fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-dasharray="4 4"/>
+        <path d="M ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)} L ${altToX(2119).toFixed(1)} ${altToY(2119).toFixed(1)}"
+          fill="none" stroke="var(--accent-primary)" stroke-width="3.5" stroke-linecap="round"/>
+
+        <!-- Station landmarks -->
+        ${ptCoords.map((p, idx) => {
+          const labels = ["城区 1250m", "山脚 1663m", "中站 1890m", "山顶 2119m"];
+          const dy = idx === 3 ? -14 : 18;
+          return `
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="2"/>
+            <text x="${p.x.toFixed(1)}" y="${(p.y + dy).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-secondary)">${labels[idx]}</text>
+            <text x="${p.x.toFixed(1)}" y="${(p.y + (idx === 3 ? -27 : 31)).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-primary)" class="tabular">${p.t}℃</text>
+          `;
+        }).join("")}
+
+        <!-- Interactive selected marker -->
+        <line x1="${curX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${curX.toFixed(1)}" y2="205" stroke="var(--accent-amber)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="8" fill="var(--accent-amber)" fill-opacity="0.22"/>
+        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="5" fill="var(--accent-amber)" stroke="var(--bg-surface)" stroke-width="2"/>
+
+        <!-- Floating tag for current marker -->
+        <rect x="${Math.min(408, Math.max(12, curX - 58)).toFixed(1)}" y="${Math.max(8, curY - 40).toFixed(1)}" width="116" height="24" rx="12" fill="var(--text-primary)"/>
+        <text x="${Math.min(466, Math.max(70, curX)).toFixed(1)}" y="${Math.max(24, curY - 24).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-inverse)" class="tabular">${alt}m · ${localTemp}℃</text>
+      `;
+    }
+
+    /* =========================================================================
+       Render Layering Guide & Interactive Checklist
+       ========================================================================= */
+    function getGearConfig() {
+      const isSun = state.gearDay === "sun";
+      const isWarm = state.gearCold === "warm";
+
+      const layers = [
+        {
+          step: "LAYER 01 · 贴身排汗层",
+          title: isSun || isWarm ? "加厚美利奴羊毛速干衣裤 (250–260g)" : "中厚美利奴羊毛 / 抓绒速干衣裤 (200g)",
+          rec: isSun || isWarm
+            ? "严禁纯棉内衣！周日或怕冷体质建议 250g+ 美利奴羊毛打底，出汗不冰身，下身加穿压缩速干裤配合护臀。"
+            : "周六午后相对温和，200g 速干排汗层即可兼顾保暖与透气，避免大运动量滑行出汗后着凉。",
+        },
+        {
+          step: "LAYER 02 · 保暖锁温中层",
+          title: isSun
+            ? (isWarm ? "高蓬松羽绒内胆 (800FP) + 抓绒马甲" : "轻薄排骨羽绒 / P棉棉服内胆")
+            : (isWarm ? "轻薄排骨羽绒 / 抓绒卫衣" : "中厚摇粒绒 / Polartec 抓绒卫衣"),
+          rec: isSun
+            ? "周日山顶全天 -13℃ ~ -20℃，单穿抓绒在缆车上明显发冷，务必升级羽绒或高克重 P 棉内胆锁住核心温度。"
+            : "周六中午前后微风温和，抓绒中层灵活轻便；若早 08:30 头趟上山顶，可随身多带一件轻量马甲。",
+        },
+        {
+          step: "LAYER 03 · 防风雪服外层",
+          title: isSun && isWarm ? "加绒/三合一防风防水滑雪服 (15K+)" : "专业防风防水硬壳雪服 + 雪裤",
+          rec: "重点拉好雪裙、袖口防风套与腋下拉链；雪如意箱式缆车保暖度较好，但吊椅与山顶风口仍需硬壳阻挡风寒渗透。",
+        },
+      ];
+
+      const checklist = [
+        {
+          id: "goggles",
+          title: isSun ? "深色/镀膜防强光雪镜 (VLT 8%–18%)" : "全天候/增光雪镜 (VLT 15%–35%)",
+          detail: isSun ? "周日晴朗无云「崇礼蓝」，雪面反光强烈，低透光深色镜片防雪盲" : "周六多云光比柔和，中透光镀膜或变色镜片看雪面起伏更清晰",
+          tag: isSun ? "周日必备" : "推荐",
+          urgent: isSun,
+        },
+        {
+          id: "balaclava",
+          title: isSun || isWarm ? "加厚抓绒防风面罩 (带透气孔)" : "透气速干防风护脸",
+          detail: "保护鼻翼与脸颊免受山风冻伤，优先选磁吸或鼻口网孔款防雪镜起雾",
+          tag: isSun ? "防冻关键" : "",
+          urgent: isSun,
+        },
+        {
+          id: "gloves",
+          title: isSun || isWarm ? "厚款并指滑雪手套 (Mitten) + 内胆手套" : "防水保暖五指/三指滑雪手套",
+          detail: isSun || isWarm ? "并指手套保暖性远高于五指，且方便在手背口袋塞入暖宝宝" : "优先 Gore-Tex/防风防水材质，防玩雪进水失温",
+          tag: isSun || isWarm ? "升级保暖" : "",
+          urgent: false,
+        },
+        {
+          id: "socks",
+          title: "高筒美利奴羊毛滑雪袜 (带2双换洗)",
+          detail: "仅穿一双专业滑雪袜即可，切勿叠穿两双袜子以免压迫脚背血液循环更冷",
+          tag: "",
+          urgent: false,
+        },
+        {
+          id: "warmers",
+          title: isSun || isWarm ? "足底暖贴 + 暖宝宝 (至少 6–8 片)" : "备用暖宝宝 (2–4 片)",
+          detail: "除贴在脚尖与腰腹外，务必留 1–2 片贴在手机背面防止低温自动关机",
+          tag: isSun || isWarm ? "极寒刚需" : "手机续命",
+          urgent: isSun,
+        },
+        {
+          id: "helmet",
+          title: "滑雪头盔 + 护臀 / 护膝 / 护腕",
+          detail: "崇礼干冷压雪面硬度偏高，单板新手务必佩戴全套护具，头盔兼顾防风保暖",
+          tag: "安全必备",
+          urgent: true,
+        },
+        {
+          id: "sunscreen",
+          title: "SPF30+ 高倍防晒霜 + 滋润润唇膏",
+          detail: "海拔 2,000m 叠加雪面漫反射，晴天极易晒伤脱皮，出门前 20 分钟涂抹",
+          tag: isSun ? "强紫外线" : "",
+          urgent: false,
+        },
+        {
+          id: "thermos",
+          title: "轻便保温杯 + 能量胶/巧克力",
+          detail: "低温高海拔耗能大，午间及时补充温水与碳水；勿在极寒下饮用冰水",
+          tag: "",
+          urgent: false,
+        },
+        {
+          id: "idcard",
+          title: "身份证 / 高铁票 / 雪票预约码",
+          detail: "太子城高铁站接驳及雪场刷闸机、租用雪具均需携带实体身份证",
+          tag: "出行必备",
+          urgent: false,
+        },
+        {
+          id: "afterski",
+          title: "收板厚羽绒服 + 防滑雪地靴",
+          detail: "16:30 停场后气温骤降至 -10℃ ~ -21℃，换下雪服出大厅立刻套厚羽绒",
+          tag: "",
+          urgent: false,
+        },
+      ];
+
+      return { layers, checklist };
+    }
+
+    function loadChecklistState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CHECKLIST);
+        if (raw) state.checkedItems = JSON.parse(raw);
+      } catch (_) {
+        state.checkedItems = {};
+      }
+    }
+
+    function saveChecklistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(state.checkedItems));
+      } catch (_) {}
+    }
+
+    function renderGearAndChecklist() {
+      const { layers, checklist } = getGearConfig();
+
+      document.getElementById("layerCards").innerHTML = layers.map((l) => `
+        <div class="layer-card">
+          <div class="layer-step">${l.step}</div>
+          <div class="layer-title">${l.title}</div>
+          <p class="layer-rec">${l.rec}</p>
+        </div>
+      `).join("");
+
+      const grid = document.getElementById("checklistGrid");
+      grid.innerHTML = checklist.map((item) => {
+        const checked = !!state.checkedItems[item.id];
+        return `
+          <div class="check-item ${checked ? "checked" : ""}" role="checkbox" aria-checked="${checked}" tabindex="0" data-id="${item.id}">
+            <div class="check-box" aria-hidden="true">
+              ${checked ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ""}
+            </div>
+            <div class="check-content">
+              <div class="check-title">
+                <span>${item.title}</span>
+                ${item.tag ? `<span class="priority-tag ${item.urgent ? "urgent" : ""}">${item.tag}</span>` : ""}
+              </div>
+              <div class="check-detail">${item.detail}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const doneCount = checklist.filter((i) => state.checkedItems[i.id]).length;
+      const pct = Math.round((doneCount / checklist.length) * 100);
+      document.getElementById("checkProgressText").textContent = `打包进度 ${doneCount} / ${checklist.length} (${pct}%)`;
+      document.getElementById("checkProgressFill").style.width = `${pct}%`;
+
+      grid.querySelectorAll(".check-item").forEach((el) => {
+        const toggle = () => {
+          const id = el.dataset.id;
+          state.checkedItems[id] = !state.checkedItems[id];
+          saveChecklistState();
+          renderGearAndChecklist();
+        };
+        el.addEventListener("click", toggle);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+    }
+
+    /* =========================================================================
+       Control Synchronization & Event Binding
+       ========================================================================= */
+    function syncAllControls() {
+      document.querySelectorAll("#chartDayTabs .seg-btn").forEach((b) => {
+        const active = b.dataset.mode === state.chartMode;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active);
+      });
+      document.querySelectorAll("#chartElevTabs .seg-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.elev) === state.chartElev);
+      });
+      document.querySelectorAll("#calcDayTabs .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.day === state.calcDay);
+      });
+      document.querySelectorAll("#calcTimeTabs .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.time === state.calcTime);
+      });
+      document.querySelectorAll("#gearDayTabs .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.day === state.gearDay);
+      });
+      document.querySelectorAll("#gearColdTabs .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.cold === state.gearCold);
+      });
+      document.getElementById("elevSlider").value = state.calcElev;
+    }
+
+    function bindEvents() {
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        setTheme(state.theme === "dark" ? "light" : "dark", true);
+      });
+
+      document.querySelectorAll("#chartDayTabs .seg-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.chartMode = b.dataset.mode;
+          if (state.chartMode === "sat" || state.chartMode === "sun") {
+            state.activeHeroDay = state.chartMode;
+            renderWeekendCards();
+          }
+          syncAllControls();
+          renderWeatherChart();
+        });
+      });
+
+      document.querySelectorAll("#chartElevTabs .seg-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.chartElev = Number(b.dataset.elev);
+          syncAllControls();
+          renderWeatherChart();
+        });
+      });
+
+      document.querySelectorAll("#calcDayTabs .seg-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.calcDay = b.dataset.day;
+          syncAllControls();
+          renderElevationConverter();
+        });
+      });
+
+      document.querySelectorAll("#calcTimeTabs .seg-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.calcTime = b.dataset.time;
+          syncAllControls();
+          renderElevationConverter();
+        });
+      });
+
+      document.getElementById("elevSlider").addEventListener("input", (e) => {
+        state.calcElev = Number(e.target.value);
+        renderElevationConverter();
+      });
+
+      document.querySelectorAll("#stationButtons .station-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.calcElev = Number(b.dataset.alt);
+          document.getElementById("elevSlider").value = state.calcElev;
+          renderElevationConverter();
+        });
+      });
+
+      document.querySelectorAll("#gearDayTabs .seg-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.gearDay = b.dataset.day;
+          syncAllControls();
+          renderGearAndChecklist();
+        });
+      });
+
+      document.querySelectorAll("#gearColdTabs .seg-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.gearCold = b.dataset.cold;
+          syncAllControls();
+          renderGearAndChecklist();
+        });
+      });
+
+      document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+        state.checkedItems = {};
+        saveChecklistState();
+        renderGearAndChecklist();
+      });
+    }
+
+    function renderAll() {
+      renderWeekendCards();
+      renderWeatherChart();
+      renderElevationConverter();
+      renderGearAndChecklist();
+    }
+
+    /* =========================================================================
+       Bootstrap
+       ========================================================================= */
+    initTheme();
+    loadChecklistState();
+    bindEvents();
+    syncAllControls();
+    renderAll();
+  </script>
+</body>
+</html>
