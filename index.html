@@ -1892,10 +1892,12 @@
       const elev = state.chartElev;
       const mode = state.chartMode;
 
-      const W = 820, H = 330;
-      const padL = 52, padR = 30, padT = 26, padB = 96;
+      const W = 820, H = 344;
+      const padL = 54, padR = 26, padT = 38, padB = 96;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
+      const innerPadX = 34;
+      const innerW = plotW - innerPadX * 2;
       const windTop = H - padB + 22;
       const windMaxH = 44;
 
@@ -1912,9 +1914,9 @@
 
       const activeSlots = mode === "sun" ? sunSlots : satSlots;
       const n = activeSlots.length;
-      const xFor = (i) => padL + (plotW * i) / (n - 1);
+      const xFor = (i) => padL + innerPadX + (innerW * i) / (n - 1);
 
-      // Compute Y scale across relevant curves
+      // Compute Y scale across relevant curves with generous top/bottom breathing room
       let allTemps = [];
       if (mode === "compare") {
         allTemps = [...satSlots.map((s) => s.elevTemp), ...sunSlots.map((s) => s.elevTemp)];
@@ -1923,12 +1925,12 @@
       }
       const rawMax = Math.max(...allTemps);
       const rawMin = Math.min(...allTemps);
-      const yMax = Math.ceil((rawMax + 3) / 5) * 5;
-      const yMin = Math.floor((rawMin - 3) / 5) * 5;
+      const yMax = Math.ceil((rawMax + 4) / 5) * 5;
+      const yMin = Math.floor((rawMin - 4) / 5) * 5;
       const yFor = (t) => padT + ((yMax - t) / (yMax - yMin)) * plotH;
 
       // Operating hours highlight band (08:30 to 16:30 within 05:00..23:00 linear 3h grid)
-      const hourToX = (hr) => padL + ((hr - 5) / (23 - 5)) * plotW;
+      const hourToX = (hr) => padL + innerPadX + ((hr - 5) / (23 - 5)) * innerW;
       const bandX1 = hourToX(8.5);
       const bandX2 = hourToX(16.5);
 
@@ -1941,10 +1943,11 @@
         </defs>
       `;
 
-      // Operating hours shaded band
+      // Operating hours shaded band with header label cleanly above the plot area
       markup += `
         <rect x="${bandX1.toFixed(1)}" y="${padT}" width="${(bandX2 - bandX1).toFixed(1)}" height="${plotH}" rx="8" fill="var(--chart-band)"/>
-        <text x="${((bandX1 + bandX2) / 2).toFixed(1)}" y="${padT + 14}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-tertiary)">雪场日场营业 08:30–16:30</text>
+        <rect x="${((bandX1 + bandX2) / 2 - 78).toFixed(1)}" y="8" width="156" height="22" rx="11" fill="var(--chart-band)" stroke="var(--border-subtle)"/>
+        <text x="${((bandX1 + bandX2) / 2).toFixed(1)}" y="23" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-secondary)">雪场日场营业 08:30–16:30</text>
       `;
 
       // Horizontal Y grid lines (every 5°C)
@@ -1975,18 +1978,22 @@
 
         satPts.forEach((p, i) => {
           const isSel = i === state.chartSelectedIdx;
+          const sunY = sunPts[i].y;
+          const satAbove = p.y <= sunY;
+          const satLabelY = satAbove ? p.y - 11 : p.y + 17;
           markup += `
             <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 6 : 4}" fill="var(--bg-surface)" stroke="var(--chart-temp)" stroke-width="${isSel ? 3 : 2.2}"/>
-            <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${isSel ? 800 : 600}" fill="var(--chart-temp)" class="tabular">${p.s.elevTemp}°</text>
+            <text x="${p.x.toFixed(1)}" y="${satLabelY.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${isSel ? 800 : 600}" fill="var(--chart-temp)" class="tabular">${p.s.elevTemp}°</text>
           `;
         });
         sunPts.forEach((p, i) => {
           const isSel = i === state.chartSelectedIdx;
           const satY = satPts[i].y;
-          const labelOffset = Math.abs(p.y - satY) < 18 ? 19 : 16;
+          const sunAbove = p.y < satY;
+          const sunLabelY = sunAbove ? p.y - 11 : p.y + 17;
           markup += `
             <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 6 : 4}" fill="var(--bg-surface)" stroke="var(--chart-temp-2)" stroke-width="${isSel ? 3 : 2.2}"/>
-            <text x="${p.x.toFixed(1)}" y="${(p.y + labelOffset).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${isSel ? 800 : 600}" fill="var(--chart-temp-2)" class="tabular">${p.s.elevTemp}°</text>
+            <text x="${p.x.toFixed(1)}" y="${sunLabelY.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${isSel ? 800 : 600}" fill="var(--chart-temp-2)" class="tabular">${p.s.elevTemp}°</text>
           `;
         });
 
@@ -2121,14 +2128,15 @@
       }
 
       // Interactive invisible hit zones for each slot
-      const colW = plotW / (n - 1);
+      const colW = innerW / (n - 1);
       activeSlots.forEach((s, i) => {
         const cx = xFor(i);
         const rx = Math.max(0, cx - colW / 2);
-        const rw = i === 0 || i === n - 1 ? colW / 2 + 24 : colW;
+        const rw = i === 0 || i === n - 1 ? colW / 2 + innerPadX : colW;
         markup += `<rect class="chart-hit" data-idx="${i}" x="${rx.toFixed(1)}" y="0" width="${rw.toFixed(1)}" height="${H}" fill="transparent" style="cursor:pointer;"/>`;
       });
 
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       svg.innerHTML = markup;
       svg.querySelectorAll(".chart-hit").forEach((el) => {
         const select = () => {
@@ -2203,58 +2211,61 @@
 
       document.getElementById("calcAdvisory").innerHTML = advisoryHtml;
 
-      // Render Mountain Slope SVG
+      // Render Mountain Slope SVG (labels below slope, floating pill cleanly above slope)
       const svg = document.getElementById("mountainSvg");
-      const mW = 540, mH = 235;
+      const mW = 540, mH = 248;
       const minAlt = 1250, maxAlt = 2150;
-      const altToX = (a) => 42 + ((a - minAlt) / (maxAlt - minAlt)) * 456;
-      const altToY = (a) => 195 - ((a - minAlt) / (maxAlt - minAlt)) * 145;
+      const altToX = (a) => 52 + ((a - minAlt) / (maxAlt - minAlt)) * 432;
+      const altToY = (a) => 190 - ((a - minAlt) / (maxAlt - minAlt)) * 124;
 
       const pts = [1250, 1663, 1890, 2119];
       const ptCoords = pts.map((a) => ({ a, x: altToX(a), y: altToY(a), t: adjustTempForElev(slot.temp, a) }));
       const curX = altToX(alt);
       const curY = altToY(alt);
+      const pillW = 124;
+      const pillX = Math.min(mW - pillW - 10, Math.max(10, curX - pillW / 2));
+      const pillY = Math.max(10, curY - 40);
 
+      svg.setAttribute("viewBox", `0 0 ${mW} ${mH}`);
       svg.innerHTML = `
         <defs>
           <linearGradient id="mtnFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.28"/>
+            <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.26"/>
             <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0.03"/>
           </linearGradient>
         </defs>
         <!-- Reference horizontal dashed altitude lines -->
-        <line x1="30" y1="${altToY(2119).toFixed(1)}" x2="510" y2="${altToY(2119).toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>
-        <line x1="30" y1="${altToY(1663).toFixed(1)}" x2="510" y2="${altToY(1663).toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>
-        <line x1="30" y1="${altToY(1250).toFixed(1)}" x2="510" y2="${altToY(1250).toFixed(1)}" stroke="var(--chart-grid)"/>
+        <line x1="24" y1="${altToY(2119).toFixed(1)}" x2="516" y2="${altToY(2119).toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>
+        <line x1="24" y1="${altToY(1663).toFixed(1)}" x2="516" y2="${altToY(1663).toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>
+        <line x1="24" y1="${altToY(1250).toFixed(1)}" x2="516" y2="${altToY(1250).toFixed(1)}" stroke="var(--chart-grid)"/>
 
         <!-- Mountain body silhouette -->
-        <path d="M 30 205 L 42 ${altToY(1250).toFixed(1)} L ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)} L ${altToX(1890).toFixed(1)} ${altToY(1890).toFixed(1)} L ${altToX(2119).toFixed(1)} ${altToY(2119).toFixed(1)} L 515 62 L 515 205 Z"
+        <path d="M 24 234 L 52 ${altToY(1250).toFixed(1)} L ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)} L ${altToX(1890).toFixed(1)} ${altToY(1890).toFixed(1)} L ${altToX(2119).toFixed(1)} ${altToY(2119).toFixed(1)} L 516 82 L 516 234 Z"
           fill="url(#mtnFill)"/>
         <!-- Ski slope line (1663m -> 2119m) -->
-        <path d="M 42 ${altToY(1250).toFixed(1)} L ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)}"
+        <path d="M 52 ${altToY(1250).toFixed(1)} L ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)}"
           fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-dasharray="4 4"/>
         <path d="M ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)} L ${altToX(2119).toFixed(1)} ${altToY(2119).toFixed(1)}"
           fill="none" stroke="var(--accent-primary)" stroke-width="3.5" stroke-linecap="round"/>
 
-        <!-- Station landmarks -->
+        <!-- Station landmarks: all labels sit cleanly beneath the slope line -->
         ${ptCoords.map((p, idx) => {
           const labels = ["城区 1250m", "山脚 1663m", "中站 1890m", "山顶 2119m"];
-          const dy = idx === 3 ? -14 : 18;
           return `
             <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="2"/>
-            <text x="${p.x.toFixed(1)}" y="${(p.y + dy).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-secondary)">${labels[idx]}</text>
-            <text x="${p.x.toFixed(1)}" y="${(p.y + (idx === 3 ? -27 : 31)).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-primary)" class="tabular">${p.t}℃</text>
+            <text x="${p.x.toFixed(1)}" y="${(p.y + 19).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-secondary)">${labels[idx]}</text>
+            <text x="${p.x.toFixed(1)}" y="${(p.y + 33).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-primary)" class="tabular">${p.t}℃</text>
           `;
         }).join("")}
 
         <!-- Interactive selected marker -->
-        <line x1="${curX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${curX.toFixed(1)}" y2="205" stroke="var(--accent-amber)" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="8" fill="var(--accent-amber)" fill-opacity="0.22"/>
+        <line x1="${curX.toFixed(1)}" y1="${(pillY + 24).toFixed(1)}" x2="${curX.toFixed(1)}" y2="${(curY - 7).toFixed(1)}" stroke="var(--accent-amber)" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="8.5" fill="var(--accent-amber)" fill-opacity="0.22"/>
         <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="5" fill="var(--accent-amber)" stroke="var(--bg-surface)" stroke-width="2"/>
 
-        <!-- Floating tag for current marker -->
-        <rect x="${Math.min(408, Math.max(12, curX - 58)).toFixed(1)}" y="${Math.max(8, curY - 40).toFixed(1)}" width="116" height="24" rx="12" fill="var(--text-primary)"/>
-        <text x="${Math.min(466, Math.max(70, curX)).toFixed(1)}" y="${Math.max(24, curY - 24).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-inverse)" class="tabular">${alt}m · ${localTemp}℃</text>
+        <!-- Floating tag cleanly above the slope -->
+        <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW}" height="24" rx="12" fill="var(--text-primary)"/>
+        <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 16).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-inverse)" class="tabular">${alt}m · ${localTemp}℃</text>
       `;
     }
 
