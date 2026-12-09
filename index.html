@@ -1703,6 +1703,36 @@
         padding-top: 16px;
       }
     }
+
+    /* Optional Severe Weather / Lift Closure Alert Banner */
+    .alert-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      color: var(--text-primary);
+    }
+
+    .alert-banner.danger {
+      background: var(--accent-rose-soft);
+      border-color: rgba(190, 18, 60, 0.30);
+    }
+
+    .alert-banner-title {
+      font-weight: 700;
+      margin-right: 6px;
+      color: var(--accent-amber);
+    }
+
+    .alert-banner.danger .alert-banner-title {
+      color: var(--accent-rose);
+    }
   </style>
 </head>
 <body>
@@ -1765,6 +1795,8 @@
             <span class="meta-chip">更新 <strong id="updatedAtLabel" class="tabular">2026-12-09 15:30 CST</strong></span>
           </div>
         </div>
+
+        <div id="alertBannerMount"></div>
 
         <div class="weekend-grid" id="weekendCards">
           <!-- Populated dynamically by script -->
@@ -2052,6 +2084,7 @@
       weekendRange: "2026年12月12日 – 12月13日",
       heroSummary:
         "周中冷空气与小雪过后，本周末迎来少风干冷窗口：周六多云温和适合全天刷道，周日放晴呈「崇礼蓝」但气温明显走低，山顶体感跌破 -20℃，务必强化防寒与护目防眩。",
+      alertBanner: null, // Optional: { level: "warning" | "danger", title: "大风停缆预警", detail: "..." }
       refElev: 1250,
       resort: {
         baseElev: 1663,
@@ -2063,10 +2096,11 @@
         sat: {
           key: "sat",
           shortLabel: "周六 12/12",
+          gearTabLabel: "周六方案 (温和多云)",
           dateStr: "12月12日 周六",
           lunar: "农历十月廿九",
           condition: "多云",
-          icon: "partly-cloudy",
+          icon: "partly-cloudy", // sunny | partly-cloudy | overcast | snow | windy
           tagline: "温和少风 · 柔光全天畅滑首选日",
           townHigh: -2,
           townLow: -17,
@@ -2089,10 +2123,11 @@
         sun: {
           key: "sun",
           shortLabel: "周日 12/13",
+          gearTabLabel: "周日方案 (寒晴强光)",
           dateStr: "12月13日 周日",
           lunar: "农历十月三十",
           condition: "晴",
-          icon: "sunny",
+          icon: "sunny", // sunny | partly-cloudy | overcast | snow | windy
           tagline: "纯净崇礼蓝 · 低温干粉需强化防寒",
           townHigh: -8,
           townLow: -21,
@@ -2169,11 +2204,44 @@
           <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
         </svg>`;
       }
+      if (type === "snow") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 15h10.2a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6-1.2A3.4 3.4 0 0 0 6.5 15Z" fill="var(--accent-cyan-soft)"/>
+          <path d="M8.5 18.5h.01M12 19.8h.01M15.5 18.5h.01" stroke-width="2.6"/>
+        </svg>`;
+      }
+      if (type === "overcast") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 18h10.5a3.8 3.8 0 0 0 .4-7.6 5.2 5.2 0 0 0-10-1.1A3.6 3.6 0 0 0 6.5 18Z" fill="var(--bg-surface-muted)"/>
+        </svg>`;
+      }
+      if (type === "windy") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5"/>
+          <path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5"/>
+          <path d="M3 16h8a2 2 0 1 1-2 2"/>
+        </svg>`;
+      }
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3v1.5M18.4 5.6l-1.1 1.1M21 12h-1.5" stroke="var(--accent-amber)"/>
         <path d="M15.8 9.2a3.6 3.6 0 0 0-5.4-1.4" stroke="var(--accent-amber)"/>
         <path d="M7.5 19h9.2a3.8 3.8 0 0 0 .4-7.6 5.2 5.2 0 0 0-10-1.1A3.6 3.6 0 0 0 7.5 19Z" fill="var(--accent-primary-soft)"/>
       </svg>`;
+    }
+
+    function syncDynamicLabels() {
+      const satLbl = FORECAST_DATA.days.sat.shortLabel;
+      const sunLbl = FORECAST_DATA.days.sun.shortLabel;
+      const setBtnText = (selector, text) => {
+        const el = document.querySelector(selector);
+        if (el && text) el.textContent = text;
+      };
+      setBtnText('#chartDayTabs .seg-btn[data-mode="sat"]', satLbl);
+      setBtnText('#chartDayTabs .seg-btn[data-mode="sun"]', sunLbl);
+      setBtnText('#calcDayTabs .seg-btn[data-day="sat"]', satLbl);
+      setBtnText('#calcDayTabs .seg-btn[data-day="sun"]', sunLbl);
+      setBtnText('#gearDayTabs .seg-btn[data-day="sat"]', FORECAST_DATA.days.sat.gearTabLabel || `${satLbl} 方案`);
+      setBtnText('#gearDayTabs .seg-btn[data-day="sun"]', FORECAST_DATA.days.sun.gearTabLabel || `${sunLbl} 方案`);
     }
 
     /* =========================================================================
@@ -2241,9 +2309,24 @@
        Render Hero Weekend Cards
        ========================================================================= */
     function renderWeekendCards() {
+      syncDynamicLabels();
       document.getElementById("weekendRangeLabel").textContent = FORECAST_DATA.weekendRange;
       document.getElementById("heroSummaryText").textContent = FORECAST_DATA.heroSummary;
       document.getElementById("updatedAtLabel").textContent = FORECAST_DATA.updatedAt;
+
+      const alertMount = document.getElementById("alertBannerMount");
+      if (alertMount) {
+        const ab = FORECAST_DATA.alertBanner;
+        if (ab && ab.title) {
+          alertMount.innerHTML = `
+            <div class="alert-banner ${ab.level === "danger" ? "danger" : ""}" role="alert">
+              <div><span class="alert-banner-title">${ab.title}</span><span>${ab.detail || ""}</span></div>
+            </div>
+          `;
+        } else {
+          alertMount.innerHTML = "";
+        }
+      }
 
       const wrap = document.getElementById("weekendCards");
       wrap.innerHTML = ["sat", "sun"].map((key) => {
@@ -2263,7 +2346,7 @@
                   <span class="day-badge">${d.dateStr}</span>
                   <span class="day-lunar">${d.lunar}</span>
                 </div>
-                <div class="day-headline">${d.condition} · 山脚 <span class="tabular" style="white-space:nowrap;">${Math.round(baseHi)}° / ${Math.round(baseLo)}°C</span></div>
+                <div class="day-headline">${d.condition}${d.snowfallCm > 0 ? ` (~${d.snowfallCm}cm)` : ""} · 山脚 <span class="tabular" style="white-space:nowrap;">${Math.round(baseHi)}° / ${Math.round(baseLo)}°C</span></div>
                 <div class="day-tagline">${d.tagline}</div>
               </div>
               <div class="weather-icon-wrap">${weatherSvg(d.icon, 26)}</div>
@@ -2477,8 +2560,8 @@
         });
 
         legendEl.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-temp)"></span>周六 12/12</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-temp-2)"></span>周日 12/13</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-temp)"></span>${FORECAST_DATA.days.sat.shortLabel}</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-temp-2)"></span>${FORECAST_DATA.days.sun.shortLabel}</span>
           <span class="legend-item"><span class="legend-swatch band"></span>营业 08:30–16:30</span>
         `;
 
