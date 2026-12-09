@@ -1267,6 +1267,442 @@
     .footer a:hover {
       text-decoration: underline;
     }
+
+    /* Sticky Mobile Section Quick-Nav */
+    .mobile-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px 10px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .mobile-nav a {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-surface-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 6px 4px;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .mobile-nav a.active,
+    .mobile-nav a:active {
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    @media (min-width: 820px) {
+      .mobile-nav {
+        display: none;
+      }
+    }
+
+    /* Anchor scroll offset below sticky topbar */
+    .section[id] {
+      scroll-margin-top: 106px;
+    }
+
+    @media (min-width: 820px) {
+      .section[id] {
+        scroll-margin-top: 72px;
+      }
+    }
+
+    /* Touch & Interactive Polish */
+    button, .check-item, a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .seg-sub {
+      display: inline;
+      margin-left: 3px;
+    }
+
+    .readout-item.readout-full {
+      grid-column: 1 / -1;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    @media (min-width: 720px) {
+      .readout-item.readout-full {
+        grid-column: auto;
+        padding-top: 0;
+        border-top: none;
+      }
+    }
+
+    /* Dedicated Mobile Adaptation (<= 640px) */
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 12px 8px;
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+      }
+
+      .brand-title {
+        font-size: 14px;
+      }
+
+      .brand-sub {
+        font-size: 10.5px;
+      }
+
+      .theme-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+        gap: 5px;
+      }
+
+      .container {
+        padding: 14px 12px calc(56px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .hero {
+        border-radius: 18px;
+        margin-bottom: 14px;
+      }
+
+      .hero-inner {
+        padding: 18px 14px 16px;
+      }
+
+      .hero-header {
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .hero-location {
+        font-size: 11px;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      h1 {
+        font-size: 22px;
+        line-height: 1.25;
+      }
+
+      .hero-subtitle {
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .meta-strip {
+        gap: 6px;
+      }
+
+      .meta-chip {
+        font-size: 11px;
+        padding: 4px 9px;
+      }
+
+      .day-card {
+        padding: 15px 14px;
+        border-radius: 14px;
+      }
+
+      .day-card:hover {
+        transform: none;
+      }
+
+      .day-headline {
+        font-size: 15.5px;
+        line-height: 1.3;
+      }
+
+      .day-tagline {
+        font-size: 12px;
+      }
+
+      .weather-icon-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+      }
+
+      .day-temps-row {
+        padding: 10px 0;
+        gap: 8px;
+      }
+
+      .temp-hi {
+        font-size: 24px;
+      }
+
+      .temp-lo {
+        font-size: 18px;
+      }
+
+      .ski-score {
+        font-size: 11.5px;
+        padding: 4px 9px;
+      }
+
+      .day-metrics {
+        gap: 6px;
+      }
+
+      .mini-label {
+        font-size: 10.5px;
+      }
+
+      .mini-val {
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .section {
+        border-radius: 18px;
+        padding: 18px 14px;
+        margin-bottom: 14px;
+      }
+
+      .section-head {
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+
+      .section-desc {
+        font-size: 12.5px;
+      }
+
+      /* Full-width, zero-clipping touch segmented bars */
+      .control-bar {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .segmented {
+        display: flex;
+        width: 100%;
+        overflow-x: visible;
+        border-radius: 12px;
+        padding: 3px;
+      }
+
+      .seg-btn {
+        flex: 1;
+        min-width: 0;
+        padding: 7px 4px;
+        font-size: 12px;
+        line-height: 1.25;
+        border-radius: 9px;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .seg-sub {
+        display: block;
+        margin-left: 0;
+        font-size: 10.5px;
+        font-weight: 500;
+        opacity: 0.85;
+      }
+
+      /* Mobile Chart: fits 100% width with ZERO horizontal scroll */
+      .chart-readout {
+        padding: 12px;
+        gap: 8px 10px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+      }
+
+      .readout-label {
+        font-size: 10.5px;
+      }
+
+      .readout-value {
+        font-size: 14px;
+      }
+
+      .chart-wrap {
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+
+      .chart-svg {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .chart-legend {
+        gap: 8px;
+        font-size: 11px;
+        margin-top: 8px;
+        padding-top: 10px;
+      }
+
+      .legend-items {
+        gap: 8px 12px;
+      }
+
+      /* Elevation Converter Mobile Polish */
+      .elev-layout {
+        gap: 12px;
+      }
+
+      .mountain-panel,
+      .calc-panel {
+        padding: 14px 12px;
+        border-radius: 14px;
+      }
+
+      .station-btn {
+        padding: 9px 10px;
+      }
+
+      input[type="range"] {
+        height: 8px;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 26px;
+        height: 26px;
+      }
+
+      .calc-results {
+        gap: 8px;
+      }
+
+      .calc-stat {
+        padding: 10px 11px;
+      }
+
+      .calc-stat-val {
+        font-size: 19px;
+      }
+
+      /* Snow Timeline stacked cleanly on mobile */
+      .snow-card {
+        padding: 15px 14px;
+        border-radius: 14px;
+      }
+
+      .snow-card h3 {
+        font-size: 14.5px;
+        flex-wrap: wrap;
+      }
+
+      .snow-timeline {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .snow-day-pill {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 2px 10px;
+        padding: 10px 12px;
+      }
+
+      .snow-day-pill .sd-date {
+        width: 100%;
+        font-size: 11px;
+      }
+
+      .snow-day-pill .sd-main {
+        font-size: 13.5px;
+        margin: 0;
+      }
+
+      .snow-day-pill .sd-sub {
+        font-size: 11.5px;
+      }
+
+      .specs-grid {
+        gap: 8px;
+      }
+
+      .spec-v {
+        font-size: 14.5px;
+      }
+
+      .bullet-list {
+        font-size: 13px;
+      }
+
+      /* Layering & Checklist Mobile Touch Targets */
+      .layer-card,
+      .tip-card {
+        padding: 14px;
+        border-radius: 14px;
+      }
+
+      .progress-wrap {
+        min-width: 0;
+      }
+
+      .check-item {
+        padding: 12px;
+        min-height: 52px;
+      }
+
+      .check-box {
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+      }
+
+      .check-title {
+        font-size: 13px;
+      }
+
+      .status-tag {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .hero-dot {
+        display: none;
+      }
+
+      .hero-location {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .section-head > div {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .footer {
+        font-size: 11.5px;
+        margin-top: 18px;
+        padding-top: 16px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1281,7 +1717,7 @@
         </div>
         <div class="brand-text">
           <div class="brand-title">雪如意滑雪场 · 周末气象站</div>
-          <div class="brand-sub">河北张家口 · 崇礼奥林匹克公园 · 1,663–2,119m</div>
+          <div class="brand-sub">张家口崇礼 · 海拔 1,663–2,119m</div>
         </div>
       </div>
 
@@ -1297,6 +1733,13 @@
         <span id="themeLabel">深色模式</span>
       </button>
     </div>
+
+    <nav class="mobile-nav" aria-label="移动端快速导航" id="mobileNav">
+      <a href="#forecast" class="active">分时段</a>
+      <a href="#elevation">海拔换算</a>
+      <a href="#snow">雪况雪道</a>
+      <a href="#gear">穿衣清单</a>
+    </nav>
   </header>
 
   <main class="container">
@@ -1308,7 +1751,7 @@
           <div>
             <div class="hero-location">
               <span>SNOW RUYI SKI RESORT</span>
-              <span>·</span>
+              <span class="hero-dot">·</span>
               <span id="weekendRangeLabel">2026年12月12日 – 12月13日</span>
             </div>
             <h1>崇礼雪如意 · 周末滑雪天气与雪况</h1>
@@ -1335,7 +1778,7 @@
         <div>
           <div class="section-kicker">HOURLY TELEMETRY</div>
           <h2 class="section-title" id="forecastTitle">分时段气温、体感与风力曲线</h2>
-          <p class="section-desc">点击或滑动查看各时段细节，可按不同雪道海拔实时换算气温、山风与体感风寒。</p>
+          <p class="section-desc">点按曲线或时间柱查看各时段细节，可按不同雪道海拔实时换算气温、山风与体感风寒。</p>
         </div>
 
         <div class="control-bar">
@@ -1346,10 +1789,10 @@
           </div>
 
           <div class="segmented" role="tablist" aria-label="选择曲线基准海拔" id="chartElevTabs">
-            <button type="button" class="seg-btn" data-elev="1250">城区 1250m</button>
-            <button type="button" class="seg-btn active" data-elev="1663">山脚 1663m</button>
-            <button type="button" class="seg-btn" data-elev="1890">中段 1890m</button>
-            <button type="button" class="seg-btn" data-elev="2119">山顶 2119m</button>
+            <button type="button" class="seg-btn" data-elev="1250">城区<span class="seg-sub tabular">1250m</span></button>
+            <button type="button" class="seg-btn active" data-elev="1663">山脚<span class="seg-sub tabular">1663m</span></button>
+            <button type="button" class="seg-btn" data-elev="1890">中段<span class="seg-sub tabular">1890m</span></button>
+            <button type="button" class="seg-btn" data-elev="2119">山顶<span class="seg-sub tabular">2119m</span></button>
           </div>
         </div>
       </div>
@@ -1359,7 +1802,7 @@
       </div>
 
       <div class="chart-wrap">
-        <svg id="weatherChart" class="chart-svg" viewBox="0 0 820 330" role="img" aria-label="雪如意滑雪场分时段气温与风速交互曲线图"></svg>
+        <svg id="weatherChart" class="chart-svg" viewBox="0 0 820 344" role="img" aria-label="雪如意滑雪场分时段气温与风速交互曲线图"></svg>
       </div>
 
       <div class="chart-legend">
@@ -1388,10 +1831,10 @@
             <button type="button" class="seg-btn" data-day="sun">周日 12/13</button>
           </div>
           <div class="segmented" id="calcTimeTabs" aria-label="换算器时段">
-            <button type="button" class="seg-btn" data-time="08:00">08:00 开板</button>
-            <button type="button" class="seg-btn" data-time="11:00">11:00 上午</button>
-            <button type="button" class="seg-btn active" data-time="14:00">14:00 午后</button>
-            <button type="button" class="seg-btn" data-time="17:00">17:00 日落</button>
+            <button type="button" class="seg-btn" data-time="08:00">08:00<span class="seg-sub">开板</span></button>
+            <button type="button" class="seg-btn" data-time="11:00">11:00<span class="seg-sub">上午</span></button>
+            <button type="button" class="seg-btn active" data-time="14:00">14:00<span class="seg-sub">午后</span></button>
+            <button type="button" class="seg-btn" data-time="17:00">17:00<span class="seg-sub">日落</span></button>
           </div>
         </div>
       </div>
@@ -1770,6 +2213,10 @@
       }
     }
 
+    function isMobileViewport() {
+      return window.innerWidth <= 640;
+    }
+
     function setTheme(theme, persist = true) {
       state.theme = theme;
       document.documentElement.setAttribute("data-theme", theme);
@@ -1780,12 +2227,13 @@
 
       const iconEl = document.getElementById("themeIcon");
       const labelEl = document.getElementById("themeLabel");
+      const compact = isMobileViewport();
       if (theme === "dark") {
         iconEl.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
-        labelEl.textContent = "浅色模式";
+        labelEl.textContent = compact ? "浅色" : "浅色模式";
       } else {
         iconEl.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
-        labelEl.textContent = "深色模式";
+        labelEl.textContent = compact ? "深色" : "深色模式";
       }
     }
 
@@ -1815,10 +2263,10 @@
                   <span class="day-badge">${d.dateStr}</span>
                   <span class="day-lunar">${d.lunar}</span>
                 </div>
-                <div class="day-headline">${d.condition} · 雪场山脚 <span class="tabular">${Math.round(baseHi)}° / ${Math.round(baseLo)}°C</span></div>
+                <div class="day-headline">${d.condition} · 山脚 <span class="tabular" style="white-space:nowrap;">${Math.round(baseHi)}° / ${Math.round(baseLo)}°C</span></div>
                 <div class="day-tagline">${d.tagline}</div>
               </div>
-              <div class="weather-icon-wrap">${weatherSvg(d.icon, 28)}</div>
+              <div class="weather-icon-wrap">${weatherSvg(d.icon, 26)}</div>
             </div>
 
             <div class="day-temps-row">
@@ -1865,7 +2313,7 @@
     }
 
     /* =========================================================================
-       Render Interactive SVG Weather Chart
+       Render Interactive SVG Weather Chart (Responsive Mobile + Desktop)
        ========================================================================= */
     function buildSmoothPath(points) {
       if (!points.length) return "";
@@ -1889,17 +2337,27 @@
       const svg = document.getElementById("weatherChart");
       const readout = document.getElementById("chartReadout");
       const legendEl = document.getElementById("chartLegendItems");
+      const hintEl = document.getElementById("chartHintText");
       const elev = state.chartElev;
       const mode = state.chartMode;
+      const mobile = isMobileViewport();
 
-      const W = 820, H = 344;
-      const padL = 54, padR = 26, padT = 38, padB = 96;
+      if (hintEl) {
+        hintEl.textContent = mobile ? "点按任意时段切换上方详情" : "提示：点击任意时间柱可锁定该时段详单";
+      }
+
+      const W = mobile ? 360 : 820;
+      const H = mobile ? 318 : 344;
+      const padL = mobile ? 34 : 54;
+      const padR = mobile ? 10 : 26;
+      const padT = mobile ? 36 : 38;
+      const padB = mobile ? 86 : 96;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
-      const innerPadX = 34;
+      const innerPadX = mobile ? 20 : 34;
       const innerW = plotW - innerPadX * 2;
-      const windTop = H - padB + 22;
-      const windMaxH = 44;
+      const windTop = H - padB + (mobile ? 20 : 22);
+      const windMaxH = mobile ? 38 : 44;
 
       const satSlots = FORECAST_DATA.days.sat.slots.map((s) => {
         const t = adjustTempForElev(s.temp, elev);
@@ -1915,6 +2373,8 @@
       const activeSlots = mode === "sun" ? sunSlots : satSlots;
       const n = activeSlots.length;
       const xFor = (i) => padL + innerPadX + (innerW * i) / (n - 1);
+      const formatVal = (v) => (mobile ? `${Math.round(v)}°` : `${v}°`);
+      const formatTime = (t) => (mobile ? `${t.slice(0, 2)}时` : t);
 
       // Compute Y scale across relevant curves with generous top/bottom breathing room
       let allTemps = [];
@@ -1933,6 +2393,8 @@
       const hourToX = (hr) => padL + innerPadX + ((hr - 5) / (23 - 5)) * innerW;
       const bandX1 = hourToX(8.5);
       const bandX2 = hourToX(16.5);
+      const badgeW = mobile ? 128 : 156;
+      const badgeCx = Math.min(W - badgeW / 2 - 6, Math.max(padL + badgeW / 2, (bandX1 + bandX2) / 2));
 
       let markup = `
         <defs>
@@ -1946,18 +2408,20 @@
       // Operating hours shaded band with header label cleanly above the plot area
       markup += `
         <rect x="${bandX1.toFixed(1)}" y="${padT}" width="${(bandX2 - bandX1).toFixed(1)}" height="${plotH}" rx="8" fill="var(--chart-band)"/>
-        <rect x="${((bandX1 + bandX2) / 2 - 78).toFixed(1)}" y="8" width="156" height="22" rx="11" fill="var(--chart-band)" stroke="var(--border-subtle)"/>
-        <text x="${((bandX1 + bandX2) / 2).toFixed(1)}" y="23" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-secondary)">雪场日场营业 08:30–16:30</text>
+        <rect x="${(badgeCx - badgeW / 2).toFixed(1)}" y="7" width="${badgeW}" height="21" rx="10.5" fill="var(--chart-band)" stroke="var(--border-subtle)"/>
+        <text x="${badgeCx.toFixed(1)}" y="21" text-anchor="middle" font-size="${mobile ? 10 : 11}" font-weight="600" fill="var(--text-secondary)">${mobile ? "日场营业 08:30–16:30" : "雪场日场营业 08:30–16:30"}</text>
       `;
 
-      // Horizontal Y grid lines (every 5°C)
+      // Horizontal Y grid lines (every 5°C; skip alternating labels on dense mobile range)
+      const stepY = mobile && (yMax - yMin) > 25 ? 10 : 5;
       for (let t = yMin; t <= yMax; t += 5) {
         const y = yFor(t);
         const isZero = t === 0;
+        const showLabel = (t - yMin) % stepY === 0 || t === yMax || isZero;
         markup += `
           <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"
             stroke="var(--chart-grid)" stroke-width="${isZero ? 1.5 : 1}" ${isZero ? 'stroke-dasharray="4 3"' : ""}/>
-          <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--text-tertiary)" class="tabular">${t}°</text>
+          ${showLabel ? `<text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="${mobile ? 10 : 11}" fill="var(--text-tertiary)" class="tabular">${t}°</text>` : ""}
         `;
       }
 
@@ -1968,8 +2432,8 @@
         const sunPath = buildSmoothPath(sunPts);
 
         markup += `
-          <path d="${satPath}" fill="none" stroke="var(--chart-temp)" stroke-width="3" stroke-linecap="round"/>
-          <path d="${sunPath}" fill="none" stroke="var(--chart-temp-2)" stroke-width="3" stroke-linecap="round"/>
+          <path d="${satPath}" fill="none" stroke="var(--chart-temp)" stroke-width="${mobile ? 2.6 : 3}" stroke-linecap="round"/>
+          <path d="${sunPath}" fill="none" stroke="var(--chart-temp-2)" stroke-width="${mobile ? 2.6 : 3}" stroke-linecap="round"/>
         `;
 
         // Active vertical guide
@@ -1980,41 +2444,42 @@
           const isSel = i === state.chartSelectedIdx;
           const sunY = sunPts[i].y;
           const satAbove = p.y <= sunY;
-          const satLabelY = satAbove ? p.y - 11 : p.y + 17;
+          const satLabelY = satAbove ? p.y - 10 : p.y + 16;
           markup += `
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 6 : 4}" fill="var(--bg-surface)" stroke="var(--chart-temp)" stroke-width="${isSel ? 3 : 2.2}"/>
-            <text x="${p.x.toFixed(1)}" y="${satLabelY.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${isSel ? 800 : 600}" fill="var(--chart-temp)" class="tabular">${p.s.elevTemp}°</text>
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 5.5 : 3.6}" fill="var(--bg-surface)" stroke="var(--chart-temp)" stroke-width="${isSel ? 2.8 : 2}"/>
+            <text x="${p.x.toFixed(1)}" y="${satLabelY.toFixed(1)}" text-anchor="middle" font-size="${mobile ? 10.5 : 11}" font-weight="${isSel ? 800 : 600}" fill="var(--chart-temp)" class="tabular">${formatVal(p.s.elevTemp)}</text>
           `;
         });
         sunPts.forEach((p, i) => {
           const isSel = i === state.chartSelectedIdx;
           const satY = satPts[i].y;
           const sunAbove = p.y < satY;
-          const sunLabelY = sunAbove ? p.y - 11 : p.y + 17;
+          const sunLabelY = sunAbove ? p.y - 10 : p.y + 16;
           markup += `
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 6 : 4}" fill="var(--bg-surface)" stroke="var(--chart-temp-2)" stroke-width="${isSel ? 3 : 2.2}"/>
-            <text x="${p.x.toFixed(1)}" y="${sunLabelY.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="${isSel ? 800 : 600}" fill="var(--chart-temp-2)" class="tabular">${p.s.elevTemp}°</text>
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 5.5 : 3.6}" fill="var(--bg-surface)" stroke="var(--chart-temp-2)" stroke-width="${isSel ? 2.8 : 2}"/>
+            <text x="${p.x.toFixed(1)}" y="${sunLabelY.toFixed(1)}" text-anchor="middle" font-size="${mobile ? 10.5 : 11}" font-weight="${isSel ? 800 : 600}" fill="var(--chart-temp-2)" class="tabular">${formatVal(p.s.elevTemp)}</text>
           `;
         });
 
         // Wind comparison mini bars
         const maxW = 7.5;
+        const bw = mobile ? 8 : 11;
         satSlots.forEach((s, i) => {
           const x = xFor(i);
           const h1 = Math.max(6, (s.elevWind / maxW) * windMaxH);
           const h2 = Math.max(6, (sunSlots[i].elevWind / maxW) * windMaxH);
           const isSel = i === state.chartSelectedIdx;
           markup += `
-            <rect x="${(x - 13).toFixed(1)}" y="${(windTop + windMaxH - h1).toFixed(1)}" width="11" height="${h1.toFixed(1)}" rx="3" fill="var(--chart-temp)" opacity="${isSel ? 0.9 : 0.42}"/>
-            <rect x="${(x + 2).toFixed(1)}" y="${(windTop + windMaxH - h2).toFixed(1)}" width="11" height="${h2.toFixed(1)}" rx="3" fill="var(--chart-temp-2)" opacity="${isSel ? 0.9 : 0.42}"/>
-            <text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="${isSel ? 700 : 500}" fill="${isSel ? "var(--text-primary)" : "var(--text-tertiary)"}" class="tabular">${s.time}</text>
+            <rect x="${(x - bw - 1.5).toFixed(1)}" y="${(windTop + windMaxH - h1).toFixed(1)}" width="${bw}" height="${h1.toFixed(1)}" rx="2.5" fill="var(--chart-temp)" opacity="${isSel ? 0.9 : 0.42}"/>
+            <rect x="${(x + 1.5).toFixed(1)}" y="${(windTop + windMaxH - h2).toFixed(1)}" width="${bw}" height="${h2.toFixed(1)}" rx="2.5" fill="var(--chart-temp-2)" opacity="${isSel ? 0.9 : 0.42}"/>
+            <text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="${mobile ? 10.5 : 11.5}" font-weight="${isSel ? 700 : 500}" fill="${isSel ? "var(--text-primary)" : "var(--text-tertiary)"}" class="tabular">${formatTime(s.time)}</text>
           `;
         });
 
         legendEl.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-temp)"></span>周六 12/12 气温与风速</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-temp-2)"></span>周日 12/13 气温与风速</span>
-          <span class="legend-item"><span class="legend-swatch band"></span>雪场营业时段 (08:30–16:30)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-temp)"></span>周六 12/12</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-temp-2)"></span>周日 12/13</span>
+          <span class="legend-item"><span class="legend-swatch band"></span>营业 08:30–16:30</span>
         `;
 
         const sSat = satSlots[state.chartSelectedIdx];
@@ -2022,8 +2487,12 @@
         const diff = (sSun.elevTemp - sSat.elevTemp).toFixed(1);
         readout.innerHTML = `
           <div class="readout-item">
-            <span class="readout-label">对比时段 · ${getElevName(elev)} (${elev}m)</span>
+            <span class="readout-label">对比时段 · ${elev}m</span>
             <span class="readout-value tabular">${sSat.time} 双日对比</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-label">周日较周六温差</span>
+            <span class="readout-value tabular">${diff > 0 ? "+" + diff : diff}℃</span>
           </div>
           <div class="readout-item">
             <span class="readout-label">周六气温 / 体感</span>
@@ -2032,10 +2501,6 @@
           <div class="readout-item">
             <span class="readout-label">周日期温 / 体感</span>
             <span class="readout-value tabular" style="color:var(--accent-amber)">${sSun.elevTemp}℃ / ${sSun.chill}℃</span>
-          </div>
-          <div class="readout-item">
-            <span class="readout-label">周日较周六温差</span>
-            <span class="readout-value tabular">${diff > 0 ? "+" + diff : diff}℃</span>
           </div>
           <div class="readout-item">
             <span class="readout-label">周六 / 周日风速</span>
@@ -2056,8 +2521,8 @@
 
         markup += `
           <path d="${areaPath}" fill="url(#tempAreaGrad)"/>
-          <path d="${chillPath}" fill="none" stroke="var(--chart-chill)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
-          <path d="${tempPath}" fill="none" stroke="var(--chart-temp)" stroke-width="3" stroke-linecap="round"/>
+          <path d="${chillPath}" fill="none" stroke="var(--chart-chill)" stroke-width="${mobile ? 2 : 2.2}" stroke-dasharray="5 4" stroke-linecap="round"/>
+          <path d="${tempPath}" fill="none" stroke="var(--chart-temp)" stroke-width="${mobile ? 2.6 : 3}" stroke-linecap="round"/>
         `;
 
         // Active vertical guide
@@ -2067,42 +2532,44 @@
         tempPts.forEach((p, i) => {
           const isSel = i === state.chartSelectedIdx;
           const cp = chillPts[i];
+          const showChillLbl = !mobile || isSel || i % 2 === 1;
           markup += `
-            <circle cx="${cp.x.toFixed(1)}" cy="${cp.y.toFixed(1)}" r="${isSel ? 4.8 : 3.2}" fill="var(--bg-surface)" stroke="var(--chart-chill)" stroke-width="2"/>
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 6.5 : 4.2}" fill="var(--bg-surface)" stroke="var(--chart-temp)" stroke-width="${isSel ? 3 : 2.3}"/>
-            <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="${isSel ? 800 : 600}" fill="var(--text-primary)" class="tabular">${p.s.elevTemp}°</text>
-            <text x="${cp.x.toFixed(1)}" y="${(cp.y + 15).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="${isSel ? 700 : 500}" fill="var(--chart-chill)" class="tabular">${cp.s.chill}°</text>
+            <circle cx="${cp.x.toFixed(1)}" cy="${cp.y.toFixed(1)}" r="${isSel ? 4.5 : 3}" fill="var(--bg-surface)" stroke="var(--chart-chill)" stroke-width="1.8"/>
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 6 : 3.8}" fill="var(--bg-surface)" stroke="var(--chart-temp)" stroke-width="${isSel ? 2.8 : 2.1}"/>
+            <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="${mobile ? 10.5 : 11.5}" font-weight="${isSel ? 800 : 600}" fill="var(--text-primary)" class="tabular">${formatVal(p.s.elevTemp)}</text>
+            ${showChillLbl ? `<text x="${cp.x.toFixed(1)}" y="${(cp.y + 14).toFixed(1)}" text-anchor="middle" font-size="${mobile ? 9.5 : 10.5}" font-weight="${isSel ? 700 : 500}" fill="var(--chart-chill)" class="tabular">${formatVal(cp.s.chill)}</text>` : ""}
           `;
         });
 
         // Wind speed bars + direction labels
         const maxW = 7.5;
+        const barW = mobile ? 18 : 28;
         activeSlots.forEach((s, i) => {
           const x = xFor(i);
-          const barH = Math.max(8, (s.elevWind / maxW) * windMaxH);
+          const barH = Math.max(7, (s.elevWind / maxW) * windMaxH);
           const isSel = i === state.chartSelectedIdx;
           const barY = windTop + windMaxH - barH;
           markup += `
-            <rect x="${(x - 14).toFixed(1)}" y="${barY.toFixed(1)}" width="28" height="${barH.toFixed(1)}" rx="5"
+            <rect x="${(x - barW / 2).toFixed(1)}" y="${barY.toFixed(1)}" width="${barW}" height="${barH.toFixed(1)}" rx="${mobile ? 4 : 5}"
               fill="${isSel ? "var(--chart-wind-active)" : "var(--chart-wind)"}"/>
-            <text x="${x.toFixed(1)}" y="${(barY - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="${isSel ? 700 : 500}" fill="${isSel ? "var(--accent-cyan)" : "var(--text-tertiary)"}" class="tabular">${s.elevWind}m/s</text>
-            <text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="${isSel ? 700 : 500}" fill="${isSel ? "var(--text-primary)" : "var(--text-tertiary)"}" class="tabular">${s.time}</text>
+            <text x="${x.toFixed(1)}" y="${(barY - 4).toFixed(1)}" text-anchor="middle" font-size="${mobile ? 9 : 10}" font-weight="${isSel ? 700 : 500}" fill="${isSel ? "var(--accent-cyan)" : "var(--text-tertiary)"}" class="tabular">${mobile ? s.elevWind : s.elevWind + "m/s"}</text>
+            <text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="${mobile ? 10.5 : 11.5}" font-weight="${isSel ? 700 : 500}" fill="${isSel ? "var(--text-primary)" : "var(--text-tertiary)"}" class="tabular">${formatTime(s.time)}</text>
           `;
         });
 
         legendEl.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch"></span>${elev}m 换算气温 (℃)</span>
-          <span class="legend-item"><span class="legend-swatch dashed"></span>风寒体感温度 (℃)</span>
-          <span class="legend-item"><span class="legend-swatch bar"></span>估算风速 (m/s)</span>
-          <span class="legend-item"><span class="legend-swatch band"></span>雪场营业时段 (08:30–16:30)</span>
+          <span class="legend-item"><span class="legend-swatch"></span>${elev}m 气温(℃)</span>
+          <span class="legend-item"><span class="legend-swatch dashed"></span>风寒体感(℃)</span>
+          <span class="legend-item"><span class="legend-swatch bar"></span>风速(m/s)</span>
+          <span class="legend-item"><span class="legend-swatch band"></span>营业时段</span>
         `;
 
         const sel = activeSlots[state.chartSelectedIdx];
         const dayObj = FORECAST_DATA.days[mode];
         readout.innerHTML = `
           <div class="readout-item">
-            <span class="readout-label">${dayObj.shortLabel} · ${getElevName(elev)}</span>
-            <span class="readout-value tabular">${sel.time} (${elev}m)</span>
+            <span class="readout-label">${dayObj.shortLabel} · ${elev}m</span>
+            <span class="readout-value tabular">${sel.time} ${getElevName(elev).replace("气象站", "").replace("区", "")}</span>
           </div>
           <div class="readout-item">
             <span class="readout-label">换算气温</span>
@@ -2117,17 +2584,17 @@
             <span class="readout-value tabular">${sel.elevWind} m/s · ${sel.dir}</span>
           </div>
           <div class="readout-item">
-            <span class="readout-label">相对湿度 / 云量</span>
+            <span class="readout-label">湿度 / 云量</span>
             <span class="readout-value tabular">${sel.hum}% / ${sel.cloud}%</span>
           </div>
-          <div class="readout-item">
+          <div class="readout-item readout-full">
             <span class="readout-label">时段滑雪提示</span>
-            <span class="readout-value" style="font-size:12.5px;font-weight:600;">${sel.note}</span>
+            <span class="readout-value" style="font-size:12.5px;font-weight:600;line-height:1.45;">${sel.note}</span>
           </div>
         `;
       }
 
-      // Interactive invisible hit zones for each slot
+      // Interactive invisible hit zones for each slot (touch + mouse friendly)
       const colW = innerW / (n - 1);
       activeSlots.forEach((s, i) => {
         const cx = xFor(i);
@@ -2146,18 +2613,21 @@
             renderWeatherChart();
           }
         };
-        el.addEventListener("mouseenter", select);
+        el.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "mouse") select();
+        });
         el.addEventListener("click", select);
       });
     }
 
     /* =========================================================================
-       Render Elevation Converter & Mountain Profile SVG
+       Render Elevation Converter & Mountain Profile SVG (Mobile + Desktop)
        ========================================================================= */
     function renderElevationConverter() {
       const dayObj = FORECAST_DATA.days[state.calcDay];
       const slot = dayObj.slots.find((s) => s.time === state.calcTime) || dayObj.slots[3];
       const alt = state.calcElev;
+      const mobile = isMobileViewport();
 
       const localTemp = adjustTempForElev(slot.temp, alt);
       const localWind = adjustWindForElev(slot.wind, alt);
@@ -2204,27 +2674,31 @@
         </div>
         <div class="calc-stat">
           <div class="calc-stat-label">所在位置区域</div>
-          <div class="calc-stat-val" style="font-size:15px;line-height:1.35;margin-top:4px;">${getElevName(alt)}</div>
+          <div class="calc-stat-val" style="font-size:14.5px;line-height:1.35;margin-top:4px;">${getElevName(alt)}</div>
           <div class="calc-stat-sub tabular">${dayObj.shortLabel} ${slot.time}</div>
         </div>
       `;
 
       document.getElementById("calcAdvisory").innerHTML = advisoryHtml;
 
-      // Render Mountain Slope SVG (labels below slope, floating pill cleanly above slope)
+      // Render Mountain Slope SVG (1:1 crisp typography on mobile 360px viewBox)
       const svg = document.getElementById("mountainSvg");
-      const mW = 540, mH = 248;
+      const mW = mobile ? 360 : 540;
+      const mH = mobile ? 228 : 248;
       const minAlt = 1250, maxAlt = 2150;
-      const altToX = (a) => 52 + ((a - minAlt) / (maxAlt - minAlt)) * 432;
-      const altToY = (a) => 190 - ((a - minAlt) / (maxAlt - minAlt)) * 124;
+      const xStart = mobile ? 34 : 52;
+      const xSpan = mobile ? 290 : 432;
+      const altToX = (a) => xStart + ((a - minAlt) / (maxAlt - minAlt)) * xSpan;
+      const altToY = (a) => (mobile ? 174 : 190) - ((a - minAlt) / (maxAlt - minAlt)) * (mobile ? 108 : 124);
 
       const pts = [1250, 1663, 1890, 2119];
       const ptCoords = pts.map((a) => ({ a, x: altToX(a), y: altToY(a), t: adjustTempForElev(slot.temp, a) }));
       const curX = altToX(alt);
       const curY = altToY(alt);
-      const pillW = 124;
-      const pillX = Math.min(mW - pillW - 10, Math.max(10, curX - pillW / 2));
-      const pillY = Math.max(10, curY - 40);
+      const pillW = mobile ? 114 : 124;
+      const pillX = Math.min(mW - pillW - 8, Math.max(8, curX - pillW / 2));
+      const pillY = Math.max(8, curY - (mobile ? 38 : 40));
+      const baseLineY = mH - 12;
 
       svg.setAttribute("viewBox", `0 0 ${mW} ${mH}`);
       svg.innerHTML = `
@@ -2235,26 +2709,28 @@
           </linearGradient>
         </defs>
         <!-- Reference horizontal dashed altitude lines -->
-        <line x1="24" y1="${altToY(2119).toFixed(1)}" x2="516" y2="${altToY(2119).toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>
-        <line x1="24" y1="${altToY(1663).toFixed(1)}" x2="516" y2="${altToY(1663).toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>
-        <line x1="24" y1="${altToY(1250).toFixed(1)}" x2="516" y2="${altToY(1250).toFixed(1)}" stroke="var(--chart-grid)"/>
+        <line x1="14" y1="${altToY(2119).toFixed(1)}" x2="${mW - 14}" y2="${altToY(2119).toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>
+        <line x1="14" y1="${altToY(1663).toFixed(1)}" x2="${mW - 14}" y2="${altToY(1663).toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>
+        <line x1="14" y1="${altToY(1250).toFixed(1)}" x2="${mW - 14}" y2="${altToY(1250).toFixed(1)}" stroke="var(--chart-grid)"/>
 
         <!-- Mountain body silhouette -->
-        <path d="M 24 234 L 52 ${altToY(1250).toFixed(1)} L ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)} L ${altToX(1890).toFixed(1)} ${altToY(1890).toFixed(1)} L ${altToX(2119).toFixed(1)} ${altToY(2119).toFixed(1)} L 516 82 L 516 234 Z"
+        <path d="M 14 ${baseLineY} L ${xStart} ${altToY(1250).toFixed(1)} L ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)} L ${altToX(1890).toFixed(1)} ${altToY(1890).toFixed(1)} L ${altToX(2119).toFixed(1)} ${altToY(2119).toFixed(1)} L ${mW - 14} ${(altToY(2119) + 14).toFixed(1)} L ${mW - 14} ${baseLineY} Z"
           fill="url(#mtnFill)"/>
         <!-- Ski slope line (1663m -> 2119m) -->
-        <path d="M 52 ${altToY(1250).toFixed(1)} L ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)}"
+        <path d="M ${xStart} ${altToY(1250).toFixed(1)} L ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)}"
           fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-dasharray="4 4"/>
         <path d="M ${altToX(1663).toFixed(1)} ${altToY(1663).toFixed(1)} L ${altToX(2119).toFixed(1)} ${altToY(2119).toFixed(1)}"
           fill="none" stroke="var(--accent-primary)" stroke-width="3.5" stroke-linecap="round"/>
 
         <!-- Station landmarks: all labels sit cleanly beneath the slope line -->
         ${ptCoords.map((p, idx) => {
-          const labels = ["城区 1250m", "山脚 1663m", "中站 1890m", "山顶 2119m"];
+          const labels = mobile
+            ? ["城区", "山脚", "中站", "山顶"]
+            : ["城区 1250m", "山脚 1663m", "中站 1890m", "山顶 2119m"];
           return `
             <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="2"/>
-            <text x="${p.x.toFixed(1)}" y="${(p.y + 19).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-secondary)">${labels[idx]}</text>
-            <text x="${p.x.toFixed(1)}" y="${(p.y + 33).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-primary)" class="tabular">${p.t}℃</text>
+            <text x="${p.x.toFixed(1)}" y="${(p.y + (mobile ? 18 : 19)).toFixed(1)}" text-anchor="middle" font-size="${mobile ? 11.5 : 10.5}" font-weight="600" fill="var(--text-secondary)">${labels[idx]}</text>
+            <text x="${p.x.toFixed(1)}" y="${(p.y + (mobile ? 33 : 33)).toFixed(1)}" text-anchor="middle" font-size="${mobile ? 11.5 : 10.5}" font-weight="700" fill="var(--accent-primary)" class="tabular">${p.t}℃</text>
           `;
         }).join("")}
 
@@ -2545,6 +3021,53 @@
         saveChecklistState();
         renderGearAndChecklist();
       });
+
+      // Re-render responsive SVGs & compact labels when crossing mobile/desktop viewport
+      let lastMobile = isMobileViewport();
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          const nowMobile = isMobileViewport();
+          if (nowMobile !== lastMobile) {
+            lastMobile = nowMobile;
+            setTheme(state.theme, false);
+            renderWeatherChart();
+            renderElevationConverter();
+          }
+        }, 120);
+      });
+
+      // Sync active pill on mobile quick-navigation bar
+      const mobileLinks = Array.from(document.querySelectorAll("#mobileNav a"));
+      const sections = mobileLinks
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      if (mobileLinks.length && sections.length) {
+        const setActiveNav = (id) => {
+          mobileLinks.forEach((a) => {
+            a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+          });
+        };
+        mobileLinks.forEach((a) => {
+          a.addEventListener("click", () => setActiveNav(a.getAttribute("href").slice(1)));
+        });
+        let scrollTick = false;
+        window.addEventListener("scroll", () => {
+          if (scrollTick) return;
+          scrollTick = true;
+          requestAnimationFrame(() => {
+            scrollTick = false;
+            const offset = window.scrollY + 140;
+            let currentId = sections[0].id;
+            for (const sec of sections) {
+              if (sec.offsetTop <= offset) currentId = sec.id;
+            }
+            setActiveNav(currentId);
+          });
+        }, { passive: true });
+      }
     }
 
     function renderAll() {
