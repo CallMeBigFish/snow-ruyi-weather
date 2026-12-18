@@ -1786,13 +1786,13 @@
             </div>
             <h1>崇礼雪如意 · 周末滑雪天气与雪况</h1>
             <p class="hero-subtitle" id="heroSummaryText">
-              临近冬至迎万里无云蓝鸟微风周末（云量 &lt; 4%、零停缆风险），但早间极寒刺骨：周六 -10/-21℃、周日回暖至 -7/-19℃ 更推荐；两晨 08:00 山顶体感低至 -36℃ ~ -38℃，务必 10:30 后再高频冲顶并全副防冻。
+              临近冬至迎万里无云蓝鸟微风周末（双日全晴、云量 &lt; 4%、零停缆风险），但早间极寒刺骨：周六 -10/-21℃、周日回暖至 -7/-19℃ 更推荐；两晨 08:00 山顶体感低至 -36℃ ~ -38℃，务必 10:30 后再高频冲顶并全副防冻。
             </p>
           </div>
           <div class="meta-strip">
             <span class="meta-chip">日场营业 <strong class="tabular">08:30–16:30</strong></span>
             <span class="meta-chip">数据源 <strong>中央气象台 54304</strong></span>
-            <span class="meta-chip">更新 <strong id="updatedAtLabel" class="tabular">2026-12-18 09:00 CST</strong></span>
+            <span class="meta-chip">更新 <strong id="updatedAtLabel" class="tabular">2026-12-18 16:57 CST</strong></span>
           </div>
         </div>
 
@@ -1947,12 +1947,12 @@
             </div>
             <div class="snow-day-pill">
               <div class="sd-date">12/18 周五（今日）</div>
-              <div class="sd-main">晴冷深冻 · 晨间 -20.9℃</div>
-              <div class="sd-sub tabular">-10℃ / -22℃ · 空气质量优</div>
+              <div class="sd-main">晴冷深冻 · 午后 -9.2℃</div>
+              <div class="sd-sub tabular">实测 -9.2℃ / -21.2℃ · 空气优</div>
             </div>
             <div class="snow-day-pill">
               <div class="sd-date">12/19–20 本周末</div>
-              <div class="sd-main">万里无云 · 极寒面条雪</div>
+              <div class="sd-main">双日全晴 · 极寒面条雪</div>
               <div class="sd-sub tabular">雪温约 -15℃ ~ -24℃ · 0cm新雪</div>
             </div>
           </div>
@@ -2076,14 +2076,14 @@
   <script>
     /* =========================================================================
        FORECAST_DATA — Weekly Auto-Updated Structured Dataset
-       Last Updated: 2026-12-18 09:00 CST (Beijing Time)
-       Source: NMC / CMA Chongli Station (54304, ~1,250m, 12-18 08:00 release)
+       Last Updated: 2026-12-18 16:57 CST (Beijing Time)
+       Source: NMC / CMA Chongli Station (54304, ~1,250m, 12-18 12:00 release)
        ========================================================================= */
     const FORECAST_DATA = {
-      updatedAt: "2026-12-18 09:00 CST",
+      updatedAt: "2026-12-18 16:57 CST",
       weekendRange: "2026年12月19日 – 12月20日",
       heroSummary:
-        "临近冬至迎万里无云蓝鸟微风周末（云量 < 4%、零停缆风险），但早间极寒刺骨：周六 -10/-21℃、周日回暖至 -7/-19℃ 更推荐；两晨 08:00 山顶体感低至 -36℃ ~ -38℃，务必 10:30 后再高频冲顶并全副防冻。",
+        "临近冬至迎万里无云蓝鸟微风周末（双日全晴、云量 < 4%、零停缆风险），但早间极寒刺骨：周六 -10/-21℃、周日回暖至 -7/-19℃ 更推荐；两晨 08:00 山顶体感低至 -36℃ ~ -38℃，务必 10:30 后再高频冲顶并全副防冻。",
       alertBanner: {
         level: "danger",
         title: "山顶极寒冻伤预警（体感 ≤ -36℃）：",
@@ -2110,7 +2110,7 @@
           townLow: -21,
           precipProb: 0,
           snowfallCm: 0,
-          sunrise: "07:37",
+          sunrise: "07:38",
           sunset: "16:52",
           windSummary: "西北风 2级 (微风)",
           skiScore: "8.5 / 10 蓝鸟严寒",
@@ -2130,25 +2130,25 @@
           gearTabLabel: "周日方案 (午后略暖)",
           dateStr: "12月20日 周日",
           lunar: "农历十一月十二",
-          condition: "晴转多云",
+          condition: "晴",
           icon: "sunny", // sunny | partly-cloudy | overcast | snow | windy
-          tagline: "蓝鸟微风 · 午后回暖3℃本周末更推荐",
+          tagline: "全天晴朗微风 · 午后回暖3℃本周末更推荐",
           townHigh: -7,
           townLow: -19,
           precipProb: 0,
           snowfallCm: 0,
-          sunrise: "07:37",
+          sunrise: "07:38",
           sunset: "16:52",
           windSummary: "西风 2级 (微风)",
-          skiScore: "9.1 / 10 晴朗首选",
+          skiScore: "9.2 / 10 晴朗首选",
           slots: [
-            { time: "05:00", hour: 5,  temp: -20.4, wind: 3.3, dir: "西南风", deg: 225, hum: 81, cloud: 4,  pres: 884.8, note: "晨间低温锁住隔夜压雪面，自驾出行前车辆充分热车除霜" },
-            { time: "08:00", hour: 8,  temp: -21.1, wind: 3.2, dir: "西风",   deg: 270, hum: 80, cloud: 2,  pres: 884.5, note: "08:00 山顶体感低至 -37.8℃ 为全周末最冷点，切忌裸露面部冲顶" },
-            { time: "11:00", hour: 11, temp: -11.0, wind: 1.7, dir: "西南风", deg: 225, hum: 56, cloud: 0,  pres: 884.5, note: "云量 0.1% 极致蓝天且微风，气温飙升 10℃，开启全天最佳畅滑窗" },
-            { time: "14:00", hour: 14, temp: -7.2,  wind: 3.3, dir: "西风",   deg: 270, hum: 56, cloud: 4,  pres: 881.6, note: "全周末最暖时刻（较周六高 3.4℃），山脚 -9.7℃ / 山顶 -12.4℃" },
-            { time: "17:00", hour: 17, temp: -10.0, wind: 1.7, dir: "西南风", deg: 225, hum: 61, cloud: 4,  pres: 881.8, note: "16:52 日落微风舒适，收板返程赶高铁前换上厚羽绒" },
-            { time: "20:00", hour: 20, temp: -16.0, wind: 0.9, dir: "西风",   deg: 270, hum: 72, cloud: 4,  pres: 882.9, note: "入夜几乎静风，辐射降温迅速至 -16℃" },
-            { time: "23:00", hour: 23, temp: -16.3, wind: 2.8, dir: "西风",   deg: 270, hum: 78, cloud: 10, pres: 883.0, note: "晚间转少云多云，严寒晴夜持续" },
+            { time: "05:00", hour: 5,  temp: -20.4, wind: 3.3, dir: "西南风", deg: 225, hum: 81, cloud: 4, pres: 884.8, note: "晨间低温锁住隔夜压雪面，自驾出行前车辆充分热车除霜" },
+            { time: "08:00", hour: 8,  temp: -21.1, wind: 3.2, dir: "西风",   deg: 270, hum: 80, cloud: 2, pres: 884.5, note: "08:00 山顶体感低至 -37.8℃ 为全周末最冷点，切忌裸露面部冲顶" },
+            { time: "11:00", hour: 11, temp: -11.0, wind: 1.7, dir: "西南风", deg: 225, hum: 56, cloud: 0, pres: 884.5, note: "云量 0.1% 极致蓝天且微风，气温飙升 10℃，开启全天最佳畅滑窗" },
+            { time: "14:00", hour: 14, temp: -7.2,  wind: 3.3, dir: "西风",   deg: 270, hum: 56, cloud: 4, pres: 881.6, note: "全周末最暖时刻（较周六高 3.4℃），山脚 -9.7℃ / 山顶 -12.4℃" },
+            { time: "17:00", hour: 17, temp: -10.0, wind: 1.7, dir: "西南风", deg: 225, hum: 61, cloud: 4, pres: 881.8, note: "16:52 日落微风舒适，收板返程赶高铁前换上厚羽绒" },
+            { time: "20:00", hour: 20, temp: -16.0, wind: 0.9, dir: "西风",   deg: 270, hum: 72, cloud: 4, pres: 882.9, note: "入夜几乎静风，辐射降温迅速至 -16℃" },
+            { time: "23:00", hour: 23, temp: -16.3, wind: 2.8, dir: "西风",   deg: 270, hum: 78, cloud: 4, pres: 883.0, note: "万里无云严寒晴夜持续，云量维持在 4% 以下" },
           ],
         },
       },
